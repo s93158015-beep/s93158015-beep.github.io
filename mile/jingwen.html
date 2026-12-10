@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>佛說彌勒救苦真經・經文</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fffdf8;--ink:#2a1c12;--soft:#6b5444;--card:#fff;--line:#e7d9c3;--seal:#c3311d;--hl:#fde7b0;--paper:#fbf4e6}
+:root[data-skin=ink]{--bg:#15171a;--ink:#efe9dd;--soft:#b5ad9f;--card:#1d2024;--line:#33393f;--seal:#e0452f;--hl:#4a3b1c;--paper:#1b1e22}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+body.big{font-size:21px}
+.kai,h1,h2{font-family:"LXGW WenKai TC","Kaiti TC","DFKai-SB",serif;font-weight:700}
+h1{font-size:clamp(30px,5vw,46px);margin:.2em 0 .1em;letter-spacing:.06em}
+h2{font-size:1.3em;margin:0 0 .4em}
+a{color:inherit}
+button{font:inherit;cursor:pointer;border-radius:10px;min-height:44px;padding:6px 14px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+button[aria-pressed=true]{background:var(--seal);border-color:var(--seal);color:#fff}
+button:focus-visible,a:focus-visible,.ju:focus-visible{outline:3px solid var(--seal);outline-offset:2px}
+.wrap{max-width:1080px;margin:0 auto;padding:20px max(4vw,14px) 60px}
+header .sub{color:var(--soft);font-size:.9em}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0;position:sticky;top:0;background:var(--bg);padding:8px 0;z-index:5;border-bottom:1px solid var(--line)}
+.bar .sp{flex:1}
+.page{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px;margin:0 0 18px}
+.page .pno{font-size:.8em;color:var(--soft);margin-bottom:6px}
+/* 直排：每聯一行，上句在上、下句在下，由右至左 */
+.v .text{writing-mode:vertical-rl;display:flex;flex-direction:column;flex-wrap:nowrap;overflow-x:auto;padding:4px 0}
+.v .lian{display:flex;flex-direction:row;gap:1.4em;padding:0 .3em;flex:none}
+.v .ju{font-size:clamp(18px,5.4vw,1.45em);letter-spacing:.18em;line-height:1.4;white-space:nowrap}
+.fc{position:relative}
+.fc sup.fn{position:absolute;top:-.1em;right:-.55em;line-height:1}
+.v .text{max-width:100%}
+@media(max-width:600px){.bar .sp{display:none}.v .lian{padding:0 .12em}.page{padding:14px 10px}}
+/* 橫排 */
+.h .text{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,22em),1fr));gap:6px 28px}
+.h .lian{display:flex;gap:.9em;align-items:baseline;flex-wrap:wrap}
+.h .ju{font-size:clamp(17px,4.9vw,1.3em);letter-spacing:.06em;white-space:nowrap}
+.ju{font-family:"LXGW WenKai TC","Kaiti TC","DFKai-SB",serif;cursor:pointer;border-radius:6px;padding:2px 3px;transition:background .2s}
+.ju:hover{background:color-mix(in srgb,var(--hl) 60%,transparent)}
+.ju.on{background:var(--hl);box-shadow:0 0 0 2px var(--seal) inset}
+.ju .n{font-family:"Noto Sans TC",sans-serif;font-size:.42em;color:var(--soft);letter-spacing:0;margin-inline-start:.3em}
+.v .ju .n{text-combine-upright:all}
+sup.fn{font-size:.38em;color:#9a8a7a;font-family:"Noto Sans TC",sans-serif;vertical-align:super;letter-spacing:0}
+.v sup.fn{text-combine-upright:all;writing-mode:horizontal-tb}
+.end{text-align:center;font-size:1.6em;letter-spacing:.3em;margin:24px 0;color:var(--seal)}
+.info{position:sticky;bottom:0;background:var(--card);border:1.5px solid var(--line);border-radius:14px 14px 0 0;padding:12px 16px;box-shadow:0 -6px 20px rgba(0,0,0,.08);display:none;z-index:6}
+.info.show{display:block}
+.info .t{font-size:1.4em}
+.info .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:6px}
+.info .meta{color:var(--soft);font-size:.9em}
+.info a.btn{display:inline-flex;align-items:center;min-height:44px;padding:6px 14px;border-radius:10px;background:var(--seal);color:#fff;text-decoration:none}
+.hui{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:10px 0 20px}
+.hui a{display:block;border:1.5px solid var(--line);border-radius:12px;padding:10px 14px;text-decoration:none;background:var(--card)}
+.hui a b{font-family:"LXGW WenKai TC",serif;font-size:1.15em}
+.hui a span{display:block;color:var(--soft);font-size:.85em}
+details.yd{margin-top:30px;color:var(--soft);font-size:.88em;border-top:1px solid var(--line);padding-top:10px}
+details.yd summary{cursor:pointer}
+footer{color:var(--soft);font-size:.85em;margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+</style>
+</head>
+<body>
+<a class="backlink" href="../index.html#world" style="position:fixed;top:10px;right:12px;z-index:50;background:#fffaf0;border:1.5px solid #e7d9c3;border-radius:999px;padding:6px 14px;font:14px 'Noto Sans TC',sans-serif;color:#2a1c12;text-decoration:none">← 明煌書院</a>
+<div class="wrap">
+<header>
+<div class="sub">明煌書院・經典課程</div>
+<h1>佛說彌勒救苦真經</h1>
+<div class="sub">經文七十二句，每句七字，兩句一聯；結句為十字真言。點選任一句，可看該句在第幾回講解。</div>
+</header>
+
+<div class="bar" role="toolbar" aria-label="閱讀設定">
+<button id="bV" aria-pressed="true">直排</button>
+<button id="bH" aria-pressed="false">橫排</button>
+<button id="bNum" aria-pressed="false">句號</button>
+<span class="sp"></span>
+<button id="bPrev" aria-label="上一句">◀ 上一句</button>
+<button id="bNext" aria-label="下一句">下一句 ▶</button>
+<button id="bBig" aria-pressed="false">大字</button>
+<button id="bInk" aria-pressed="false">夜讀</button>
+</div>
+
+<main id="main" class="v"></main>
+<div class="end kai">南無天元太保阿彌陀佛</div>
+
+<h2>四回講解</h2>
+<div class="hui" id="hui"></div>
+
+<details class="yd">
+<summary>原典對照</summary>
+<p>1. 第六十五句「奼」：「奼」同「姹」，《白話解》經文與講解均作「奼」，今照錄。</p>
+</details>
+
+<footer>
+經文依據：鍾權鈞講述：《〈佛說彌勒救苦真經〉白話解》（臺南：龘巨書局；彰化：宏德佛堂倡印，2022 年），頁 11–15；句序依同書頁 28–151 逐句講解次序校定。
+</footer>
+</div>
+
+<div class="info" id="info" aria-live="polite">
+<div class="t kai" id="iT"></div>
+<div class="meta" id="iM"></div>
+<div class="row" id="iR"></div>
+</div>
+
+<script>
+const L=[["佛說彌勒救苦經", 1, 28], ["彌勒下世不非輕", 1, 29], ["領寶齊魯靈山地", 1, 30], ["拈花印證考三乘", 1, 31], ["落在中原三星地", 1, 32], ["大證四川王桃心", 1, 35], ["天真收圓掛聖號", 1, 41], ["等待時至點神兵", 1, 45], ["雲雷震開戊己土", 1, 46], ["天下神鬼不安寧", 1, 50], ["親在仁天中華母", 2, 53], ["九蓮聖教歸上乘", 2, 54], ["天花老母垂玉線", 2, 56], ["收圓顯化在古東", 2, 57], ["南北兩極連宗緒", 2, 58], ["混元古冊在中央", 2, 60], ["老母降下通天竅", 3, 0], ["無影山前對合同", 3, 0], ["嬰兒要想歸家去", 3, 0], ["持念當來彌勒經", 3, 0], ["用心持念佛來救", 3, 0], ["朵朵金蓮去超生", 3, 0], ["認識西來白陽子", 3, 0], ["鄉兒點鐵化成金", 3, 0], ["每日志心常持念", 3, 0], ["三災八難不來侵", 3, 0], ["要想成佛勤禮拜", 3, 0], ["常持聰明智慧心", 3, 0], ["休聽邪人胡說話", 3, 0], ["牢拴意馬念無生", 3, 0], ["老母降下真天咒", 3, 0], ["用心持念有神通", 3, 0], ["滿天星斗都下世", 3, 0], ["五方列仙下天宮", 3, 0], ["各方城隍來對號", 3, 0], ["報事靈童察的清", 3, 109], ["三官大帝慈悲註", 3, 0], ["赦罪三曹救眾生", 3, 110], ["救苦天尊來救世", 3, 0], ["親點文部揭諦神", 3, 0], ["八大金剛來護法", 3, 0], ["四位菩薩救眾生", 3, 0], ["緊領三十六員將", 3, 119], ["五百靈官緊隨跟", 4, 0], ["扶助彌勒成大道", 4, 0], ["保佑鄉兒得安寧", 4, 0], ["北方真武為將帥", 4, 0], ["青臉紅髮顯神通", 4, 0], ["扯起皂旗遮日月", 4, 0], ["頭頂森羅七寶星", 4, 0], ["威鎮北方為帥首", 4, 0], ["肅清諸惡掛甲兵", 4, 0], ["搭救原人鄉兒女", 4, 0], ["火光落地化為塵", 4, 0], ["四海龍王來助道", 4, 0], ["各駕祥雲去騰空", 4, 0], ["十方天兵護佛駕", 4, 0], ["保佑彌勒去成功", 4, 0], ["紅陽了道歸家去", 4, 0], ["轉到三陽彌勒尊", 4, 0], ["無皇敕令寄下生", 4, 0], ["收伏南閻歸正宗", 4, 0], ["來往造下真言咒", 4, 0], ["傳下當來大藏經", 4, 0], ["嬰兒奼女常持念", 4, 140], ["邪神不敢來近身", 4, 0], ["持念一遍神通大", 4, 0], ["持念兩遍得超生", 4, 0], ["持念三遍神鬼怕", 4, 0], ["魍魎邪魔化為塵", 4, 0], ["修持劫內尋路徑", 4, 0], ["念起真言歸佛令", 4, 0]];
+const PAGES=[[11,1,12],[12,13,28],[13,29,44],[14,45,60],[15,61,72]];
+const HUI={1:["第一回","經文第 1–10 句","頁 16–52","yJsWsXXtfoQ"],2:["第二回","經文第 11–16 句","頁 53–79","Tn3Zp27NiWo"],3:["第三回","經文第 17–43 句","頁 80–119","CBG7SjAAk24"],4:["第四回","經文第 44–72 句及結句","頁 119–151","Rhr5sQmR4CE"]};
+const FN={65:1};
+const main=document.getElementById('main');
+function txt(i){let t=L[i][0];if(FN[i+1])t=t.replace('奼','<span class="fc">奼<sup class="fn" title="見原典對照">'+FN[i+1]+'</sup></span>');return t}
+function build(){
+ main.innerHTML='';
+ for(const [p,a,b] of PAGES){
+  const sec=document.createElement('section');sec.className='page';
+  sec.innerHTML='<div class="pno">經文　頁 '+p+'</div><div class="text"></div>';
+  const tx=sec.querySelector('.text');
+  for(let i=a-1;i<b;i+=2){
+   const l=document.createElement('div');l.className='lian';
+   for(const k of [i,i+1]){
+    const s=document.createElement('span');s.className='ju';s.tabIndex=0;s.dataset.i=k;
+    s.setAttribute('role','button');s.setAttribute('aria-label','第 '+(k+1)+' 句：'+L[k][0]);
+    s.innerHTML=txt(k)+'<span class="n" hidden>'+(k+1)+'</span>';
+    l.appendChild(s)}
+   tx.appendChild(l)}
+  main.appendChild(sec)}
+ showNum(); if(cur>=0) pick(cur,false);
+}
+let cur=-1;
+function pick(i,scroll=true){
+ cur=i;document.querySelectorAll('.ju.on').forEach(e=>e.classList.remove('on'));
+ const el=document.querySelector('.ju[data-i="'+i+'"]');el.classList.add('on');
+ if(scroll) el.scrollIntoView({block:'nearest',inline:'nearest',behavior:'smooth'});
+ const [t,h,p]=L[i],H=HUI[h];
+ document.getElementById('iT').textContent=t;
+ document.getElementById('iM').textContent='第 '+(i+1)+' 句　・　'+H[0]+'講解'+(p?'　・　《白話解》頁 '+p:'');
+ document.getElementById('iR').innerHTML='<a class="btn" target="_blank" rel="noopener" href="https://youtu.be/'+H[3]+'">看'+H[0]+'講解影片</a> <button id="iX">關閉</button>';
+ document.getElementById('iX').onclick=()=>{document.getElementById('info').classList.remove('show');document.querySelectorAll('.ju.on').forEach(e=>e.classList.remove('on'));cur=-1};
+ document.getElementById('info').classList.add('show');
+}
+main.addEventListener('click',e=>{const j=e.target.closest('.ju');if(j)pick(+j.dataset.i)});
+main.addEventListener('keydown',e=>{const j=e.target.closest('.ju');if(j&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pick(+j.dataset.i)}});
+document.getElementById('bPrev').onclick=()=>pick(Math.max(0,cur<0?0:cur-1));
+document.getElementById('bNext').onclick=()=>pick(Math.min(71,cur+1));
+function mode(v){main.className=v;bV.setAttribute('aria-pressed',v==='v');bH.setAttribute('aria-pressed',v==='h')}
+bV.onclick=()=>mode('v');bH.onclick=()=>mode('h');
+function showNum(){const on=bNum.getAttribute('aria-pressed')==='true';document.querySelectorAll('.ju .n').forEach(n=>n.hidden=!on)}
+bNum.onclick=()=>{bNum.setAttribute('aria-pressed',bNum.getAttribute('aria-pressed')!=='true');showNum()};
+bBig.onclick=()=>{const on=document.body.classList.toggle('big');bBig.setAttribute('aria-pressed',on)};
+bInk.onclick=()=>{const r=document.documentElement,on=r.dataset.skin!=='ink';if(on)r.dataset.skin='ink';else delete r.dataset.skin;bInk.setAttribute('aria-pressed',on)};
+document.getElementById('hui').innerHTML=Object.values(HUI).map(h=>'<a target="_blank" rel="noopener" href="https://youtu.be/'+h[3]+'"><b>'+h[0]+'</b><span>'+h[1]+'</span><span>《白話解》'+h[2]+'</span></a>').join('');
+build();
+</script>
+</body>
+</html>

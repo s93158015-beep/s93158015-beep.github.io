@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>明煌書院・道場 3D 原型</title>
+<style>
+:root{--ink:#2a1c12;--muted:#6b5a4c;--paper:#f7f1e6;--card:#fffaf2;--line:#e2d6c3;--acc:#b5341f;--gold:#b8892f}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--paper);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif}
+.app{display:grid;grid-template-columns:300px 1fr;height:100vh}
+aside{background:var(--card);border-right:1px solid var(--line);overflow:auto;padding:18px 16px 24px}
+h1{font-size:1.35rem;margin:0 0 4px;font-family:"Noto Serif TC","Songti TC",serif}
+.sub{color:var(--muted);font-size:.85rem;margin:0 0 14px;line-height:1.6}
+.rooms{display:flex;flex-direction:column;gap:6px;margin:0;padding:0;list-style:none}
+.rooms button{width:100%;text-align:left;display:flex;gap:10px;align-items:center;padding:9px 10px;border-radius:10px;border:1px solid var(--line);background:#fff;font:inherit;color:inherit;cursor:pointer;min-height:44px}
+.rooms button:hover,.rooms button:focus-visible{border-color:var(--gold);outline:none}
+.rooms button[aria-pressed="true"]{border-color:var(--acc);background:#fff4ec}
+.dot{width:12px;height:12px;border-radius:3px;flex:none}
+.rooms small{display:block;color:var(--muted);font-size:.78rem}
+.ctrl{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}
+.ctrl button{flex:1 1 auto;min-height:40px;border-radius:10px;border:1px solid var(--line);background:#fff;font:inherit;font-size:.9rem;cursor:pointer;color:inherit}
+.ctrl button.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+.note{font-size:.78rem;color:var(--muted);line-height:1.6}
+main{position:relative;overflow:hidden}
+#scene{position:absolute;inset:0;touch-action:none;cursor:grab}
+#scene:active{cursor:grabbing}
+.info{position:absolute;right:16px;bottom:16px;width:min(360px,calc(100% - 32px));background:rgba(255,250,242,.96);border:1px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:0 8px 24px rgba(60,40,20,.15)}
+.info h2{margin:0 0 4px;font-size:1.15rem;font-family:"Noto Serif TC","Songti TC",serif}
+.info .tag{display:inline-block;font-size:.75rem;padding:2px 8px;border-radius:999px;background:#f3e6d2;color:#7a5523;margin-bottom:6px}
+.info p{margin:.3em 0;font-size:.9rem;line-height:1.7}
+.hint{position:absolute;left:16px;top:14px;background:rgba(255,250,242,.9);border:1px solid var(--line);border-radius:10px;padding:6px 10px;font-size:.8rem;color:var(--muted)}
+#fallback{display:none;padding:20px}
+@media (max-width:760px){.app{grid-template-columns:1fr;grid-template-rows:56vh auto;height:auto}aside{order:2;border-right:0;border-top:1px solid var(--line)}main{order:1;height:56vh}.info{position:static;width:auto;margin:0;border-radius:0;border-left:0;border-right:0}}
+</style>
+</head>
+<body>
+<a class="backlink" href="../index.html#world" style="position:fixed;top:10px;right:12px;z-index:50;background:#fffaf0;border:1.5px solid #e7d9c3;border-radius:999px;padding:6px 14px;font:14px 'Noto Sans TC',sans-serif;color:#2a1c12;text-decoration:none">← 明煌書院</a>
+<div class="app">
+<aside>
+  <h1>明煌書院・道場 3D 原型</h1>
+  <p class="sub">依道親手繪平面圖與實地照片重新繪製。只呈現建築外觀與空間配置，不呈現佛堂內部陳設與人物。</p>
+  <div class="ctrl">
+    <button class="pri" id="tour">導覽一圈</button>
+    <button id="roof" aria-pressed="false">揭開屋頂</button>
+    <button id="reset">回到正門</button>
+  </div>
+  <ul class="rooms" id="rooms"></ul>
+  <p class="note" style="margin-top:14px">操作：拖曳旋轉、滾輪或雙指縮放；點選建築或左側清單可看說明。<br>尺寸依手繪圖比例推估，非實測。</p>
+</aside>
+<main>
+  <div id="scene" aria-label="道場 3D 場景"></div>
+  <div class="hint" id="hint">拖曳旋轉・點選空間看說明</div>
+  <div class="info" id="info" aria-live="polite"></div>
+  <div id="fallback"></div>
+</main>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+// 平面圖座標（依手繪圖量測，像素），換算公尺：/15；x 向右（東）、z 向正門（前）
+const S=15,CX=495,CZ=450;
+const R=(x1,z1,x2,z2)=>({x:((x1+x2)/2-CX)/S,z:((z1+z2)/2-CZ)/S,w:(x2-x1)/S,d:(z2-z1)/S});
+// 配置依衛星空照（2026-12-09 確認）：x 向東、z 向南（正門方向），單位公尺；
+// 主建築門朝南、正中門廊；佛堂（西半）與大講堂（東半）1:1；依使用者草圖（2026-12-10 更正）：乾道更衣室、坤道更衣室、小教室、會議室、辦公室在佛堂建築內部西側（由北而南），電機室、走道在大餐廳建築西端，廚房在建築西側外；東側平房為禪房；桂花巷在大講堂與禪房之間（2026-12-10 更正）。
+const ROOMS=[
+ {id:'gate',name:'正門・前廣場',color:'#c8694c',fn:'書院世界入口',area:{x:8,z:39,w:66,d:44},h:0,flat:true,
+  text:'紅磚廣場與盆景迎接每一位來到的人。網站上，這裡是「今天的你，好嗎？」：先問候，再入門。'},
+ {id:'hall',name:'佛堂',color:'#d9b25a',fn:'恭敬之處',area:{x:-10,z:5,w:20,d:22},lx:-6,h:6.2,
+  text:'佛堂是禮佛的地方，也是整座建築的中心。為了保持莊嚴，網站只呈現外觀，內部陳設不公開；3D 場景中只以一道溫暖的光表示。',sacred:true},
+ {id:'lecture',name:'大講堂',color:'#7d9ec0',fn:'線上講堂',area:{x:10,z:5,w:20,d:22},h:6.2,
+  text:'每月固定課程在這裡進行。網站上，這裡是「線上講堂」：彌勒救苦真經、大學、了煩人生，以及 2027 年預計開講的《中庸》。'},
+ {id:'dining',name:'大餐廳',color:'#e0a458',fn:'陪伴',area:{x:1,z:-14,w:42,d:16},h:5.4,
+  text:'課後一起用餐，是道場最溫暖的時光。網站上，這裡是「陪伴」：選一位學伴、66 天修持計畫、心安處。'},
+ {id:'kitchen',name:'廚房',color:'#b98d6a',fn:'薪傳之路',area:{x:-25,z:-8.5,w:10,d:23},h:6.5,
+  text:'志工在這裡準備每一餐。網站上，這裡是「薪傳之路」：從學員、分享者，到陪伴志工與講師助教。'},
+ {id:'small',name:'小教室',color:'#8fb08a',fn:'經典研讀・紙藝小世界',area:{x:-16,w:8,z:4.3,d:4},h:6.2,inner:true,
+  text:'小班研讀的地方。網站上，這裡是「經典研讀」與每一堂課的「紙藝小世界」。'},
+ {id:'meeting',name:'會議室',color:'#a39ac4',fn:'提問箱',area:{x:-16,w:8,z:8.6,d:4.6},h:6.2,inner:true,
+  text:'網站上，這裡是「提問箱」：學伴答不了的問題，留在這裡，講師每月挑選回覆。'},
+ {id:'office',name:'辦公室',color:'#c98f9c',fn:'會員服務・電子報',area:{x:-16,w:8,z:13.45,d:5.1},h:6.2,inner:true,
+  text:'網站上，這裡是「會員服務台」：LINE 登入、學習護照、每月電子報。'},
+ {id:'dress1',name:'乾道更衣室',color:'#bdb3a4',fn:'（不開放）',area:{x:-16,w:8,z:-3.4,d:5.2},h:6.2,inner:true,text:'生活空間，網站不設功能。',plain:true},
+ {id:'dress2',name:'坤道更衣室',color:'#bdb3a4',fn:'（不開放）',area:{x:-16,w:8,z:0.75,d:3.1},h:6.2,inner:true,text:'生活空間，網站不設功能。',plain:true},
+ {id:'corr',name:'走道',color:'#cfc6b8',fn:'通道',area:{x:-16,w:8,z:-7.5,d:3},h:5.4,inner:true,text:'位在大餐廳西端，通往佛堂內更衣室等空間的通道。',plain:true},
+ {id:'mech',name:'電機室',color:'#9a948c',fn:'（不開放）',area:{x:-16,w:8,z:-15.5,d:13},h:5.4,inner:true,text:'設備空間，網站不設功能。',plain:true},
+ {id:'zen',name:'禪房',color:'#d8b8b0',fn:'（僅標示）',area:{x:31,z:18,w:10,d:60},h:4.2,text:'道場東側的禪房。網站僅標示名稱，不設功能。',plain:true},
+ {id:'se',name:'東南側平房',color:'#d8c4bc',fn:'（用途待確認）',area:{x:24,z:56,w:24,d:12},h:4.2,text:'用途待確認。',plain:true},
+ {id:'hv',name:'高壓電區',color:'#8a847c',fn:'（不開放）',area:{x:-17.5,z:17.5,w:5,d:3},h:3.0,text:'設備空間，網站不設功能。（位置待確認）',plain:true},
+ {id:'av',name:'視聽傳播中心',color:'#6f8fa8',fn:'（僅標示）',area:{x:17.5,z:17.5,w:5,d:3},h:3.4,text:'道場的影音空間。網站僅標示名稱，不設功能。（位置待確認）',plain:true},
+ {id:'garden',name:'花園・桂花巷',color:'#79a86b',fn:'心安處',area:{x:23,z:5.5,w:5,d:21},h:0,flat:true,
+  text:'位在大講堂與禪房之間，種有一排桂花樹，稱為「桂花巷」。網站上，這裡是「心安處」：語出蘇軾〈定風波〉「此心安處是吾鄉」。'},
+ {id:'reserve',name:'預留空間',color:'#e8dcc6',fn:'規劃中',area:{x:-26,z:10,w:8,d:10},h:0,flat:true,plain:true,
+  text:'保留給日後規劃的空間，目前不設內容。'}
+];
+const TOUR=['gate','hall','lecture','garden','dining','kitchen','small'];
+const $=s=>document.querySelector(s);
+const list=$('#rooms');
+ROOMS.filter(r=>!r.plain).forEach(r=>{const li=document.createElement('li');li.innerHTML=`<button data-id="${r.id}" aria-pressed="false"><span class="dot" style="background:${r.color}"></span><span>${r.name}<small>${r.fn}</small></span></button>`;list.appendChild(li)});
+function showInfo(r){$('#info').innerHTML=`<span class="tag">${r.fn}</span><h2>${r.name}</h2><p>${r.text}</p>`;
+ list.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id==r.id))}
+showInfo(ROOMS[0]);
+
+function webglOK(){try{const c=document.createElement('canvas');return !!(window.WebGLRenderingContext&&(c.getContext('webgl')||c.getContext('experimental-webgl')))}catch(e){return false}}
+if(!window.THREE||!webglOK()){fallback2D()}else{init3D()}
+
+function fallback2D(){$('#scene').style.display='none';$('#hint').style.display='none';const f=$('#fallback');f.style.display='block';
+ const sx=v=>(v+48)*8.6,sz=v=>(v+30)*5.7;
+ f.innerHTML=`<p class="note">此裝置無法顯示 3D，改以平面配置圖呈現。</p><svg viewBox="0 0 900 560" style="width:100%;max-width:900px" role="img" aria-label="道場平面配置圖">${ROOMS.filter(r=>r.id!='gate'&&!r.nolabel).map(r=>{const a=r.area;const x=sx(a.x-a.w/2),y=sz(a.z-a.d/2),w=a.w*8.6,h=a.d*5.7;return `<g data-id="${r.id}" style="cursor:pointer"><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${r.color}" stroke="#5a4636" opacity=".85"/><text x="${r.lx!=null?sx(r.lx):x+w/2}" y="${y+h/2+5}" text-anchor="middle" font-size="${r.plain?11:15}" fill="#2a1c12">${r.name}</text></g>`}).join('')}<text x="${sx(-2)}" y="${sz(17)}" text-anchor="middle" font-size="16" fill="#b5341f">▲ 正門（朝南）</text></svg>`;
+ f.querySelectorAll('[data-id]').forEach(g=>g.onclick=()=>showInfo(ROOMS.find(r=>r.id==g.dataset.id)));
+ list.querySelectorAll('button').forEach(b=>b.onclick=()=>showInfo(ROOMS.find(r=>r.id==b.dataset.id)));
+ ['tour','roof','reset'].forEach(i=>$('#'+i).disabled=true)}
+
+function init3D(){
+const host=$('#scene');
+const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+host.appendChild(renderer.domElement);
+const scene=new THREE.Scene();scene.background=new THREE.Color('#dbe9f3');scene.fog=new THREE.Fog('#dbe9f3',70,150);
+const cam=new THREE.PerspectiveCamera(42,1,.5,400);
+scene.add(new THREE.HemisphereLight(0xffffff,0x9a7a5a,.75));
+const sun=new THREE.DirectionalLight(0xfff1d6,.85);sun.position.set(-30,50,40);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
+Object.assign(sun.shadow.camera,{left:-50,right:50,top:50,bottom:-50,near:1,far:150});scene.add(sun);
+const M=c=>new THREE.MeshLambertMaterial({color:c});
+const ground=new THREE.Mesh(new THREE.PlaneGeometry(220,220),M('#8fa874'));ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;scene.add(ground);
+// 紅磚廣場（含建築周邊鋪面）
+const brickTex=(()=>{const c=document.createElement('canvas');c.width=c.height=128;const g=c.getContext('2d');g.fillStyle='#b4553d';g.fillRect(0,0,128,128);g.strokeStyle='#8e3f2c';g.lineWidth=2;for(let y=0;y<128;y+=16){g.beginPath();g.moveTo(0,y);g.lineTo(128,y);g.stroke();for(let x=(y/16%2)*16;x<128;x+=32){g.beginPath();g.moveTo(x,y);g.lineTo(x,y+16);g.stroke()}}const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(14,10);return t})();
+const plaza=new THREE.Mesh(new THREE.PlaneGeometry(66,44),new THREE.MeshLambertMaterial({map:brickTex}));plaza.rotation.x=-Math.PI/2;plaza.position.set(8,.02,39);plaza.receiveShadow=true;scene.add(plaza);
+const pick=[];const roofs=[];const labels=[];
+const wallMat=M('#e9dccb'),baseMat=M('#8d8a86'),roofMat=M('#8f9493'),winMat=new THREE.MeshLambertMaterial({color:'#bcd4d6',emissive:'#203038'});
+function label(text,pos,size=1){const c=document.createElement('canvas');const g=c.getContext('2d');const fs=64;g.font=`600 ${fs}px "Noto Sans TC","PingFang TC",sans-serif`;const w=g.measureText(text).width+48;c.width=w;c.height=fs+36;
+ g.font=`600 ${fs}px "Noto Sans TC","PingFang TC",sans-serif`;g.fillStyle='rgba(255,250,242,.92)';const r=22;g.beginPath();g.moveTo(r,0);g.arcTo(w,0,w,c.height,r);g.arcTo(w,c.height,0,c.height,r);g.arcTo(0,c.height,0,0,r);g.arcTo(0,0,w,0,r);g.fill();
+ g.fillStyle='#2a1c12';g.textBaseline='middle';g.fillText(text,24,c.height/2+2);
+ const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),depthTest:false}));sp.scale.set(w/c.height*1.6*size,1.6*size,1);sp.position.copy(pos);sp.renderOrder=10;scene.add(sp);labels.push(sp);return sp}
+function building(r){const a=r.area,h=r.h;const g=new THREE.Group();g.position.set(a.x,0,a.z);
+ if(r.inner){const fl=new THREE.Mesh(new THREE.BoxGeometry(a.w-.3,.14,a.d-.3),M(r.color));fl.position.y=h+.1;fl.visible=false;g.add(fl);r.floor=fl;fl.userData.id=r.id;pick.push(fl);scene.add(g);r.top=new THREE.Vector3(a.x,h+2.2,a.z);r.lbl=label(r.name,r.top,r.plain?.55:.8);r.lbl.userData.plain=!!r.plain;r.lbl.userData.inner=true;r.lbl.visible=false;return g}
+ const base=new THREE.Mesh(new THREE.BoxGeometry(a.w,.9,a.d),baseMat);base.position.y=.45;g.add(base);
+ const wall=new THREE.Mesh(new THREE.BoxGeometry(a.w-.05,h-.9,a.d-.05),r.sacred?M('#efe3cf'):wallMat);wall.position.y=.9+(h-.9)/2;wall.castShadow=wall.receiveShadow=true;g.add(wall);
+ // 窗
+ const nw=Math.max(1,Math.floor(a.w/3.2));for(let i=0;i<nw;i++){const win=new THREE.Mesh(new THREE.BoxGeometry(1.4,1.6,.1),winMat);win.position.set(-a.w/2+(i+.5)*a.w/nw,2.6,a.d/2+.01);g.add(win)}
+ // 地板（揭頂時看見）
+ const floor=new THREE.Mesh(new THREE.BoxGeometry(a.w-.4,.12,a.d-.4),M(r.color));floor.position.y=h+.02;floor.visible=false;g.add(floor);r.floor=floor;
+ // 屋頂：出簷平台＋四坡台體
+ const roof=new THREE.Group();const ov=r.alias?0:1.2;const slab=new THREE.Mesh(new THREE.BoxGeometry(a.w+ov,.45,a.d+ov),roofMat);slab.position.y=h+.22;slab.castShadow=true;roof.add(slab);
+ // 平屋頂＋女兒牆（依衛星空照；不呈現太陽能板）
+ const hip=new THREE.Group();
+ if(!r.alias){const pm=M('#e2ded6');[[0,a.d/2],[0,-a.d/2]].forEach(p=>{const w=new THREE.Mesh(new THREE.BoxGeometry(a.w+ov,.6,.25),pm);w.position.set(p[0],h+.7,p[1]+(p[1]>0?ov/2:-ov/2));hip.add(w)});[[a.w/2],[-a.w/2]].forEach(p=>{const w=new THREE.Mesh(new THREE.BoxGeometry(.25,.6,a.d+ov),pm);w.position.set(p[0]+(p[0]>0?ov/2:-ov/2),h+.7,0);hip.add(w)});}
+ roof.add(hip);
+ g.add(roof);roofs.push(roof);
+ [base,wall,slab,floor].forEach(m=>{m.userData.id=r.alias||r.id;pick.push(m)});
+ scene.add(g);r.top=new THREE.Vector3(r.lx!=null?r.lx:a.x,h+2.8,a.z);
+ if(!r.nolabel)label(r.name,r.top,r.plain?.6:1).userData.plain=!!r.plain;
+ return g}
+ROOMS.filter(r=>!r.flat).forEach(building);
+// 佛堂正門門廊：柱、匾額
+const hall=ROOMS.find(r=>r.id=='hall');const fz=hall.area.z+hall.area.d/2;
+const portico=new THREE.Group();portico.position.set(0,0,fz);
+const colM=M('#e6c9b4');[-4.5,-1.5,1.5,4.5].forEach(x=>{const c=new THREE.Mesh(new THREE.CylinderGeometry(.45,.5,5.6,20),colM);c.position.set(x,3.7,4);c.castShadow=true;portico.add(c)});
+const step=new THREE.Mesh(new THREE.BoxGeometry(12,.9,5),baseMat);step.position.set(0,.45,2.5);step.receiveShadow=true;portico.add(step);
+const proof=new THREE.Mesh(new THREE.BoxGeometry(12.5,.7,6),roofMat);proof.position.set(0,6.8,2.8);proof.castShadow=true;portico.add(proof);
+const ptop=new THREE.Mesh(new THREE.BoxGeometry(7.4,2,1.2),M('#9a9e9d'));ptop.position.set(0,8.15,4.6);ptop.castShadow=true;portico.add(ptop);
+const plaqueC=document.createElement('canvas');plaqueC.width=512;plaqueC.height=128;{const g=plaqueC.getContext('2d');g.fillStyle='#ede6da';g.fillRect(0,0,512,128);g.strokeStyle='#b8892f';g.lineWidth=8;g.strokeRect(8,8,496,112);g.fillStyle='#b8892f';g.font='700 72px "Noto Serif TC","Songti TC",serif';g.textAlign='center';g.textBaseline='middle';g.fillText('明 煌 書 院',256,68)}
+const plaque=new THREE.Mesh(new THREE.PlaneGeometry(6,1.5),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(plaqueC)}));plaque.position.set(0,8.15,5.22);portico.add(plaque);
+portico.children.forEach(m=>{m.userData.id='hall';pick.push(m)});scene.add(portico);
+const door=new THREE.Mesh(new THREE.BoxGeometry(3.2,3.6,.1),M('#5b3a26'));door.position.set(0,2.7,fz+.06);scene.add(door);
+// 佛堂內光（揭頂時）
+const glow=new THREE.PointLight(0xffd27a,0,14);glow.position.set(hall.area.x,hall.h-1,hall.area.z-3);scene.add(glow);
+// 盆景
+function bonsai(x,z){const g=new THREE.Group();const pot=new THREE.Mesh(new THREE.CylinderGeometry(.55,.4,.7,12),M('#7c8e86'));pot.position.y=.35;g.add(pot);
+ const tr=new THREE.Mesh(new THREE.SphereGeometry(1,12,10),M('#3f6b3a'));tr.scale.set(1.1,.9,1.1);tr.position.y=1.5;tr.castShadow=true;g.add(tr);g.position.set(x,0,z);scene.add(g)}
+// 周圍山林（依衛星空照：建築位於山坡林地中）
+function tree(x,z,s){const g=new THREE.Group();const tr=new THREE.Mesh(new THREE.CylinderGeometry(.25*s,.35*s,2*s,8),M('#6b4f3a'));tr.position.y=s;g.add(tr);const c=new THREE.Mesh(new THREE.SphereGeometry(1.8*s,10,8),M(['#3f6b3a','#4d7a43','#365e33'][Math.floor(Math.abs(x*7+z*3))%3]));c.position.y=2.6*s;c.castShadow=true;g.add(c);g.position.set(x,0,z);scene.add(g)}
+{let seed=7;const rnd=()=>{seed=(seed*9301+49297)%233280;return seed/233280};for(let i=0;i<90;i++){const ang=rnd()*Math.PI*2,rad=34+rnd()*22;const x=Math.cos(ang)*rad*1.3+3,z=Math.sin(ang)*rad*1.2+18;if(x>-42&&x<42&&z>-28&&z<64)continue;tree(x,z,.8+rnd()*.7)}}
+[[-8,fz+2],[ -6,fz+7],[3,fz+7],[5,fz+2],[12,fz+3],[-14,fz+3]].forEach(p=>bonsai(p[0]+2.5,p[1]));
+// 花園（建築右手邊）：桂花巷，一排桂花樹
+const gd=ROOMS.find(r=>r.id=='garden');const gArea=new THREE.Mesh(new THREE.PlaneGeometry(gd.area.w,gd.area.d),M('#6f9b5c'));gArea.rotation.x=-Math.PI/2;gArea.position.set(gd.area.x,.03,gd.area.z);gArea.userData.id='garden';pick.push(gArea);scene.add(gArea);
+const path=new THREE.Mesh(new THREE.PlaneGeometry(1.6,gd.area.d),new THREE.MeshLambertMaterial({map:brickTex}));path.rotation.x=-Math.PI/2;path.position.set(gd.area.x-1.2,.05,gd.area.z);scene.add(path);
+for(let i=0,n=Math.floor((gd.area.d-1.4)/2.36)+1;i<n;i++){const z=gd.area.z-gd.area.d/2+1.4+i*2.36;const t=new THREE.Group();const tk=new THREE.Mesh(new THREE.CylinderGeometry(.14,.18,1.6,6),M('#6e5238'));tk.position.y=.8;t.add(tk);
+ const lf=new THREE.Mesh(new THREE.SphereGeometry(1.05,12,10),M(i%2?'#3e6e38':'#467a3d'));lf.scale.set(1,1.15,1);lf.position.y=2.2;lf.castShadow=true;t.add(lf);
+ for(let k=0;k<14;k++){const f=new THREE.Mesh(new THREE.SphereGeometry(.07,5,4),new THREE.MeshLambertMaterial({color:'#f2b632',emissive:'#6a4a00'}));const a=k*2.4,b=(k%5)/5*Math.PI-.4;f.position.set(Math.cos(a)*Math.cos(b)*1.02,2.2+Math.sin(b)*1.15,Math.sin(a)*Math.cos(b)*1.02);t.add(f)}
+ t.position.set(gd.area.x+1.6,0,z);t.children.forEach(m=>{m.userData.id='garden';pick.push(m)});scene.add(t)}
+// 預留空間：虛線框
+const rv=ROOMS.find(r=>r.id=='reserve');const rvM=new THREE.Mesh(new THREE.PlaneGeometry(rv.area.w,rv.area.d),new THREE.MeshLambertMaterial({color:'#e8dcc6',transparent:true,opacity:.75}));rvM.rotation.x=-Math.PI/2;rvM.position.set(rv.area.x,.04,rv.area.z);rvM.userData.id='reserve';pick.push(rvM);scene.add(rvM);
+{const pts=[[-1,-1],[1,-1],[1,1],[-1,1],[-1,-1]].map(p=>new THREE.Vector3(rv.area.x+p[0]*rv.area.w/2,.08,rv.area.z+p[1]*rv.area.d/2));const ln=new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),new THREE.LineDashedMaterial({color:'#8a6d45',dashSize:.8,gapSize:.5}));ln.computeLineDistances();scene.add(ln)}
+label('預留空間',new THREE.Vector3(rv.area.x,2.2,rv.area.z),.8);
+label('花園・桂花巷',new THREE.Vector3(gd.area.x,4.6,gd.area.z+4));
+label('正門',new THREE.Vector3(0,11,fz+4));
+// 相機：球座標環繞
+let target=new THREE.Vector3(4,2,14),goalT=target.clone(),rad=62,goalR=rad,th=.35,goalTh=th,ph=1.02,goalPh=ph;
+function placeCam(){cam.position.set(target.x+rad*Math.sin(ph)*Math.sin(th),target.y+rad*Math.cos(ph),target.z+rad*Math.sin(ph)*Math.cos(th));cam.lookAt(target)}
+function fly(id){const r=ROOMS.find(x=>x.id==id);if(!r)return;if(r.inner&&!open)$('#roof').click();showInfo(r);const a=r.area;goalT.set(a.x,(r.h||0)*.4,a.z);if(id=='gate')goalT.set(2,2,12);goalR=id=="gate"?78:Math.max(30,Math.max(a.w,a.d)*1.6);
+ const ang={gate:.15,hall:-.2,lecture:.3,dining:Math.PI-.3,kitchen:-1.2,small:-1.1,meeting:-1.0,office:-.9,garden:.9,reserve:-1.4}[id];if(ang!=null)goalTh=ang;goalPh=id=='gate'?.95:.88}
+function resize(){const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix()}
+addEventListener('resize',resize);resize();
+// 指標操作
+let drag=null,moved=0;const pts=new Map();
+host.addEventListener('pointerdown',e=>{host.setPointerCapture(e.pointerId);pts.set(e.pointerId,{x:e.clientX,y:e.clientY});drag={x:e.clientX,y:e.clientY};moved=0;stopTour()});
+host.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;const p=pts.get(e.pointerId);
+ if(pts.size==2){const [a,b]=[...pts.values()];const d0=Math.hypot(a.x-b.x,a.y-b.y);p.x=e.clientX;p.y=e.clientY;const [c,d]=[...pts.values()];const d1=Math.hypot(c.x-d.x,c.y-d.y);goalR=Math.min(110,Math.max(12,goalR*d0/d1));moved=99;return}
+ const dx=e.clientX-p.x,dy=e.clientY-p.y;p.x=e.clientX;p.y=e.clientY;moved+=Math.abs(dx)+Math.abs(dy);goalTh-=dx*.006;goalPh=Math.min(1.45,Math.max(.25,goalPh-dy*.005))});
+const ray=new THREE.Raycaster(),mv=new THREE.Vector2();
+host.addEventListener('pointerup',e=>{pts.delete(e.pointerId);if(moved<6&&drag){const b=host.getBoundingClientRect();mv.set((e.clientX-b.left)/b.width*2-1,-(e.clientY-b.top)/b.height*2+1);ray.setFromCamera(mv,cam);
+ const hit=ray.intersectObjects(pick.filter(m=>m.visible&&m.parent.visible),false)[0];if(hit){const r=ROOMS.find(x=>x.id==hit.object.userData.id);if(r){r.plain?showInfo(r):fly(r.id)}}}drag=null});
+host.addEventListener('wheel',e=>{e.preventDefault();goalR=Math.min(110,Math.max(12,goalR*(1+Math.sign(e.deltaY)*.1)))},{passive:false});
+list.querySelectorAll('button').forEach(b=>b.onclick=()=>{stopTour();fly(b.dataset.id)});
+// 揭開屋頂
+let open=false;$('#roof').onclick=()=>{open=!open;$('#roof').setAttribute('aria-pressed',open);$('#roof').textContent=open?'蓋回屋頂':'揭開屋頂';
+ roofs.forEach(r=>r.visible=!open);ROOMS.forEach(r=>{if(r.floor)r.floor.visible=open;if(r.inner&&r.lbl)r.lbl.visible=open});portico.children.forEach(m=>{if(m===proof||m===ptop||m===plaque)m.visible=!open});glow.intensity=open?1.4:0;
+ if(open){goalPh=.45;goalR=Math.max(goalR,60);goalT.set(4,2,16)}};
+$('#reset').onclick=()=>{stopTour();fly('gate')};
+// 導覽
+let tourT=null,ti=0;function stopTour(){if(tourT){clearInterval(tourT);tourT=null;$('#tour').textContent='導覽一圈'}}
+$('#tour').onclick=()=>{if(tourT){stopTour();return}ti=0;fly(TOUR[0]);$('#tour').textContent='停止導覽';tourT=setInterval(()=>{ti++;if(ti>=TOUR.length){stopTour();fly('gate');return}fly(TOUR[ti])},4200)};
+// 動畫
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;let t0=performance.now();
+function loop(now){const k=reduce?1:Math.min(1,(now-t0)/1000*3.2);t0=now;target.lerp(goalT,k);rad+=(goalR-rad)*k;th+=(goalTh-th)*k;ph+=(goalPh-ph)*k;placeCam();
+ labels.forEach(l=>{l.visible=l.userData.inner?open:(!l.userData.plain||open||rad<30)});renderer.render(scene,cam);requestAnimationFrame(loop)}
+fly('gate');target.copy(goalT);rad=goalR;th=goalTh;ph=goalPh;requestAnimationFrame(loop);
+setTimeout(()=>$('#hint').style.opacity=.0,6000);
+}
+</script>
+</body>
+</html>

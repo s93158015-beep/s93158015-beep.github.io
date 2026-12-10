@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>紙藝小世界・彌勒救苦真經第一課</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fffdf8;--ink:#2a1c12;--soft:#6b5444;--card:#fff;--line:#e7d9c3;--seal:#c3311d}
+:root[data-skin=ink]{--bg:#15171a;--ink:#efe9dd;--soft:#b5ad9f;--card:#1d2024;--line:#33393f;--seal:#e0452f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+body.big{font-size:21px}
+h1,h2,h3,.kai{font-family:"LXGW WenKai TC","Kaiti TC","DFKai-SB",serif;font-weight:700}
+h1{font-size:clamp(28px,4.6vw,42px);line-height:1.2;margin:.2em 0}
+h3{font-size:1.3em;margin:0 0 .4em}
+a{color:inherit}
+button,.btn{font:inherit;cursor:pointer;border-radius:10px;min-height:44px;padding:6px 14px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+button[aria-pressed=true],.pri{background:var(--seal);border-color:var(--seal);color:#fff}
+button:focus-visible,a:focus-visible{outline:3px solid var(--seal);outline-offset:2px}
+.wrap{max-width:1120px;margin:0 auto;padding:18px max(4vw,14px) 60px}
+.sub,.note{color:var(--soft);font-size:.88em}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 18px}
+.grid2{display:grid;grid-template-columns:1.15fr 1fr;gap:22px;align-items:start}
+@media(max-width:820px){.grid2{grid-template-columns:1fr}}
+.paper{position:relative;aspect-ratio:600/440;border-radius:16px;overflow:hidden;perspective:900px;background:linear-gradient(#fbe9c8,#f3d3a0)}
+:root[data-skin=ink] .paper{background:linear-gradient(#24302f,#1a2222)}
+.stage3{position:absolute;inset:0;transform-style:preserve-3d;transform-origin:50% 100%;transform:rotateX(88deg);transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.paper.open .stage3{transform:rotateX(0)}
+.ly{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 5px 3px #0003);transition:transform .3s}
+.hot{position:absolute;transform:translate(-50%,-50%);width:48px;height:48px;min-height:0;padding:0;border-radius:50%;justify-content:center;background:#fff;border:2px solid var(--seal);color:var(--seal);font:700 18px "LXGW WenKai TC",serif;box-shadow:0 0 0 0 #c3311d88;animation:pulse 2.4s infinite;z-index:3}
+.hot.seen{background:var(--seal);color:#fff;animation:none}
+@keyframes pulse{70%{box-shadow:0 0 0 12px #c3311d00}100%{box-shadow:0 0 0 0 #c3311d00}}
+@media(prefers-reduced-motion:reduce){.hot{animation:none}.stage3{transition:none}}
+.box{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:16px 18px}
+.pcard{min-height:240px}
+blockquote{font-family:"LXGW WenKai TC",serif;font-size:1.25em;margin:.4em 0;padding:.3em .8em;border-inline-start:4px solid var(--seal);background:color-mix(in srgb,var(--seal) 6%,transparent)}
+.stamps{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px}
+.stamp{width:60px;height:60px;border-radius:8px;display:grid;place-items:center;font:700 13px/1.15 "LXGW WenKai TC",serif;text-align:center;border:2px dashed var(--line);color:var(--soft);transition:transform .3s}
+.stamp.on{border:2px solid var(--seal);color:var(--seal);transform:rotate(-6deg)}
+table{border-collapse:collapse;width:100%;font-size:.92em}
+td,th{border-bottom:1px solid var(--line);padding:6px 4px;text-align:start;vertical-align:top}
+sup.fn{font-size:.62em;color:#9a8a7a}
+.quiz button{display:flex;width:100%;margin:6px 0;text-align:start}
+.quiz button.ok{border-color:#3d8a4f;background:#e6f4ea;color:#1d4d2a}
+.quiz button.no{border-color:#b9a99a;opacity:.7}
+details.yd{margin-top:28px;color:var(--soft);font-size:.86em;border-top:1px solid var(--line);padding-top:10px}
+details.yd summary{cursor:pointer}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--seal);color:#fff;padding:10px 18px;border-radius:999px;opacity:0;transition:opacity .3s;pointer-events:none}
+.toast.show{opacity:1}
+</style>
+</head>
+<body>
+<a class="backlink" href="../index.html#world" style="position:fixed;top:10px;right:12px;z-index:50;background:#fffaf0;border:1.5px solid #e7d9c3;border-radius:999px;padding:6px 14px;font:14px 'Noto Sans TC',sans-serif;color:#2a1c12;text-decoration:none">← 明煌書院</a>
+<div class="wrap">
+<div class="sub" id="crumb"></div>
+<div id="aiNote" hidden style="background:#fff4d6;border:1px solid #e7c97a;border-radius:10px;padding:6px 12px;font-size:.88em;margin:6px 0">This page was translated with AI assistance and is under review.</div>
+<h1 id="ttl"></h1>
+<div class="sub" id="lead"></div>
+<div class="bar">
+<button id="bLang">EN</button><button id="bBig" aria-pressed="false"></button><button id="bInk" aria-pressed="false"></button>
+<a class="btn pri" id="bVid" target="_blank" rel="noopener" href="https://youtu.be/yJsWsXXtfoQ"></a>
+</div>
+
+<div class="grid2">
+<div>
+<div class="paper" id="paper"><div class="stage3">
+<!-- 遠山（東魯） -->
+<svg class="ly" data-d="3" viewBox="0 0 600 440" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<circle cx="470" cy="92" r="38" fill="#ffd36b" opacity=".9"/>
+<path d="M0 230 L90 150 L170 215 L260 120 L360 210 L450 160 L600 235 V440 H0Z" fill="#e3b77a"/>
+<path d="M0 270 Q160 200 300 250 T600 240 V440 H0Z" fill="#d9a25c"/>
+</svg>
+<!-- 竹林與荷池 -->
+<svg class="ly" data-d="7" viewBox="0 0 600 440" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<g stroke="#5f7d4b" stroke-width="7" stroke-linecap="round"><path d="M70 330 Q64 230 82 120"/><path d="M100 335 Q104 240 96 150"/><path d="M128 330 Q138 250 150 175"/></g>
+<g fill="#7fa063"><path d="M82 140 q30 -10 48 4 q-26 8 -48 -4z"/><path d="M96 175 q-34 -4 -46 12 q26 2 46 -12z"/><path d="M150 195 q28 -12 44 0 q-24 10 -44 0z"/><path d="M84 220 q32 -6 44 8 q-26 6 -44 -8z"/><path d="M100 250 q-30 0 -40 14 q24 0 40 -14z"/></g>
+<ellipse cx="470" cy="345" rx="125" ry="30" fill="#9cc3c0"/>
+<g fill="#6f9a6a"><ellipse cx="430" cy="340" rx="30" ry="9"/><ellipse cx="505" cy="350" rx="26" ry="8"/></g>
+<g><path d="M468 330 v-38" stroke="#6f9a6a" stroke-width="3"/><path d="M468 292 q-14 -20 0 -34 q14 14 0 34z" fill="#f2a7b5"/><path d="M468 292 q-22 -8 -24 -24 q18 4 24 24z" fill="#f6c0ca"/><path d="M468 292 q22 -8 24 -24 q-18 4 -24 24z" fill="#f6c0ca"/></g>
+<g stroke="#8fb3c9" stroke-width="2" opacity=".8"><path d="M400 210 l-6 16"/><path d="M440 200 l-6 16"/><path d="M490 215 l-6 16"/><path d="M530 198 l-6 16"/></g>
+</svg>
+<!-- 佛堂屋簷與金雞 -->
+<svg class="ly" data-d="10" viewBox="0 0 600 440" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<g><rect x="235" y="215" width="130" height="95" fill="#f4e3c5" stroke="#8a5a33" stroke-width="3"/><path d="M215 220 Q300 170 385 220Z" fill="#9b3b22"/><rect x="285" y="255" width="30" height="55" fill="#6b3a1e"/><rect x="262" y="230" width="76" height="16" fill="#fff8e6" stroke="#b08b4f"/></g>
+<g transform="translate(330 150)"><path d="M0 30 q-6 -26 14 -30 q20 -2 22 18 q14 -4 22 6 q-10 2 -16 10 q4 20 -14 26 q-22 4 -28 -30z" fill="#f0a93c" stroke="#8a5a33" stroke-width="2"/><path d="M14 0 l4 -10 l4 8 l4 -9 l3 11z" fill="#c3311d"/><circle cx="22" cy="8" r="2" fill="#2a1c12"/><path d="M34 10 l8 2 l-8 3z" fill="#e0902a"/><path d="M10 52 v12 M22 52 v12" stroke="#8a5a33" stroke-width="2"/></g>
+</svg>
+<!-- 前景：經書與布袋 -->
+<svg class="ly" data-d="15" viewBox="0 0 600 440" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<path d="M0 370 Q300 330 600 370 V440 H0Z" fill="#f6e3c0"/>
+<g fill="#fffaf0" stroke="#8a6a48" stroke-width="2"><path d="M190 392 L298 372 L298 420 L190 430Z"/><path d="M406 392 L302 372 L302 420 L406 430Z"/></g>
+<g stroke="#b9a38a" stroke-width="1.5"><path d="M210 395 v26 M226 392 v27 M242 389 v28 M258 386 v29 M384 395 v26 M368 392 v27 M352 389 v28 M336 386 v29"/></g>
+<rect x="388" y="404" width="14" height="14" fill="#c3311d"/>
+<g transform="translate(470 350)"><path d="M10 20 Q0 60 30 68 Q70 74 76 40 Q80 18 56 14 Q50 4 40 6 Q26 2 10 20Z" fill="#e7c48f" stroke="#8a5a33" stroke-width="2.5"/><path d="M34 8 q6 -10 14 0" stroke="#8a5a33" stroke-width="3" fill="none"/></g>
+</svg>
+<div id="hots"></div>
+</div></div>
+<p class="note" id="tip"></p>
+</div>
+
+<div>
+<div class="box pcard"><div id="pcard"></div></div>
+<div class="box" style="margin-top:14px">
+<b id="passT"></b><div class="stamps" id="stamps"></div>
+<div id="quizWrap"></div>
+</div>
+</div>
+</div>
+
+<details class="yd" id="yd"></details>
+<p class="note" id="srcLine" style="margin-top:14px"></p>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+let zh=true;const $=s=>document.querySelector(s);const T=(a,b)=>zh?a:b;
+const LS=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}},SS=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const KEY='mh-stamps-mile1';
+const HOT=[
+ {x:38,y:80,z:'經',e:'Text',sz:'經文',se:'Text'},
+ {x:30,y:36,z:'祖',e:'Pat',sz:'祖師',se:'Patriarch'},
+ {x:71,y:30,z:'雞',e:'Cock',sz:'金雞',se:'Rooster'},
+ {x:89,y:55,z:'聯',e:'Pair',sz:'對聯',se:'Couplet'},
+ {x:94,y:74,z:'袋',e:'Bag',sz:'布袋',se:'Cloth bag'}];
+const BODY=[
+()=>T(`<h3>經文首聯</h3><blockquote>佛說彌勒救苦經，彌勒下世不非輕。</blockquote><p>經題加上「佛說」二字，表示本經是彌勒佛化生的金公祖師親自所說，真實不虛、佛無欺言。「下世」就是投胎人間：眾生因業力輪迴，菩薩則靠願力轉世，為辦理三期收圓、龍華大會之人天大事。</p><p class="note">白話解頁 28–29</p>`,
+ `<h3>The opening couplet</h3><blockquote>The Buddha speaks the Sutra of Maitreya's Rescue from Suffering; Maitreya's coming into the world is no light matter.</blockquote><p>"Spoken by the Buddha" marks the sutra as the words of Patriarch Jingong, Maitreya incarnate: true and without deceit. "Coming into the world" means being born among us. Beings are driven by karma; a bodhisattva comes by the power of vows.</p><p class="note">Commentary pp. 28–29</p>`),
+()=>T(`<h3>金公祖師</h3><p>金公祖師是一貫道尊奉的白陽初祖，為後東方第十七代祖師，相傳為彌勒古佛化身，姓路名中一，山東濟寧人，自號無線痴人<sup class="fn">1</sup>。</p><p>光緒二十一年，路祖連續三夜夢見老母，往山東青州訪求清虛老祖（劉祖），得受大道。劉祖要徒兒「各奔前程」，其實是在考道心；路祖請老母臨壇，得批訓：</p><blockquote>今三期末劫，大開普渡，一條路，乾連坤，山河大地，趁清水，駕法船，東魯立基。</blockquote><p>又依「觀音庵內把身存」之示，在濟寧觀音庵找到胞妹，兄妹在山東開設佛堂，道脈法種就此立下。</p><p class="note">白話解頁 16–20</p>`,
+ `<h3>Patriarch Jingong</h3><p>Lu Zhongyi of Jining, Shandong, honoured as the first patriarch of the White Yang era and held to be Maitreya incarnate; he called himself "the Fool without Thread".<sup class="fn">1</sup></p><p>In 1895 three nights of dreams sent him to Qingzhou, where Patriarch Liu Qingxu transmitted the Way. When Liu told the disciples to scatter, it was a test of their resolve. The Mother's message told Lu to "found the work in eastern Lu", and he found his sister at a Guanyin nunnery; together they opened a shrine in Shandong.</p><p class="note">Commentary pp. 16–20</p>`),
+()=>T(`<h3>金雞三唱</h3><table><tr><th>初唱</th><td>民國十五年三月初三起，借山西楊春霖竅手顯化百日，口吐《金公妙典》與《佛說彌勒救苦真經》，雙手寫梅花篆字。</td></tr><tr><th>二唱</th><td>民國十八年，借河南杜玉坤竅手於山東顯化三十日。</td></tr><tr><th>三唱</th><td>老祖師再來，親辦龍華大會，萬法歸一，天下太平，世界大同。</td></tr></table><p class="note">白話解頁 20–22</p>`,
+ `<h3>Three crows of the golden rooster</h3><table><tr><th>First</th><td>From the 3rd day of the 3rd month, 1926: a hundred days through Yang Chunlin of Shanxi; this sutra and the Jingong Miaodian were spoken.</td></tr><tr><th>Second</th><td>1929: thirty days through Du Yukun of Henan.</td></tr><tr><th>Third</th><td>The patriarch returns to hold the Dragon-Flower Assembly; all teachings return to one.</td></tr></table><p class="note">Commentary pp. 20–22</p>`),
+()=>T(`<h3>雙手對聯</h3><blockquote>風吹竹葉龍舞爪，雨打荷花鳳點頭。</blockquote><p>風吹竹葉：百姓即將遭受刀兵劫；講師引鄭板橋詩「衙齋臥聽蕭蕭竹，疑是民間疾苦聲」<sup class="fn">2</sup>為證。雨打荷花鳳點頭：荷葉積水，一點頭就傾瀉而下、回復原樣——修道人遇到劫難，要保持初心，把道心堅守住。戰亂雖苦，道脈卻因此傳往世界，這叫「道劫同降」。</p><p class="note">白話解頁 22–25</p>`,
+ `<h3>The two-handed couplet</h3><blockquote>Wind in the bamboo, the dragon bares its claws; rain on the lotus, the phoenix nods.</blockquote><p>The wind in the bamboo foretells the people's suffering in war; the lecturer cites Zheng Banqiao's poem on hearing the bamboo as the cry of the people.<sup class="fn">2</sup> The lotus leaf tips its rainwater and springs back: in hard times, keep your first resolve. War also carried the Way across the world.</p><p class="note">Commentary pp. 22–25</p>`),
+()=>T(`<h3>彌勒的慈與容</h3><p>彌勒梵文 Maitreya，字根 Maitri，譯為慈愛。道場的彌勒形象來自五代後梁的契此和尚：大肚、笑容可掬、手持大布袋。圓寂前留偈：</p><blockquote>彌勒真彌勒，化身千百億<sup class="fn">3</sup>，時時示時人，時人自不識。</blockquote><blockquote>大肚能容，容天下難容之事；開口便笑，笑世上可笑之人。<sup class="fn">4</sup></blockquote><p>把不好的事裝進大布袋，該放下就放下；該負責時，馬上拿起自己的布袋——對事、對人都能包容、勇於承擔。</p><p class="note">白話解頁 26–28</p>`,
+ `<h3>Maitreya's kindness and tolerance</h3><p>Maitreya comes from maitrī, loving-kindness. The laughing image comes from the monk Qici of the Later Liang, with his big belly and cloth bag. Before he died he left a verse:</p><blockquote>Maitreya, true Maitreya, in countless forms;<sup class="fn">3</sup> he shows himself again and again, yet no one knows him.</blockquote><blockquote>A big belly holds what the world cannot hold; an open smile laughs at what deserves a laugh.<sup class="fn">4</sup></blockquote><p>Put troubles in the bag and set it down; when duty calls, pick it up at once.</p><p class="note">Commentary pp. 26–28</p>`)];
+const QZ=[
+ ['金雞初唱時留下哪兩部白陽聖典？',['《佛說彌勒救苦真經》與《金公妙典》','《皇母訓子十誡》與《歷年易理》','《大學》與《中庸》'],'Which two scriptures came from the First Crow?',['This sutra and the Jingong Miaodian','The Ten Admonitions and Linian Yili','The Great Learning and the Mean']],
+ ['講師說「雨打荷花鳳點頭」提醒修道人什麼？',['遇到劫難要保持初心，堅守道心','下雨天不要出門','要多種荷花'],'What does the nodding lotus teach?',['Keep your first resolve through calamity','Stay in when it rains','Plant lotuses']],
+ ['「彌勒下世不非輕」的「下世」是什麼意思？',['投胎人間','去世','下一輩子'],'What does "coming into the world" mean?',['Being born among us','Passing away','The next life']]];
+function shuffle(a){return a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(v=>v[1])}
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200)}
+function render(){
+ document.documentElement.lang=zh?'zh-Hant-TW':'en';
+ $('#aiNote').hidden=zh;
+ $('#crumb').textContent=T('明煌書院・書院世界・紙藝小世界','Minghuang Academy · Worlds · Paper world');
+ $('#ttl').textContent=T('《佛說彌勒救苦真經》第一課：金公祖師與經典由來','Maitreya Sutra, lesson 1: Patriarch Jingong and the sutra\'s origin');
+ $('#lead').textContent=T('點畫面上的五個圓點，一頁看完第一課重點；集滿五枚印章，再做三題小測驗。','Tap the five dots to see the lesson; collect five stamps, then try three questions. English: AI translation.');
+ $('#bLang').textContent=zh?'EN':'中文';$('#bBig').textContent=T('大字','Large text');$('#bInk').textContent=T('夜讀','Night');
+ $('#bVid').textContent=T('看第一回講解（流通版）','Watch lesson 1');
+ $('#tip').textContent=T('移動滑鼠或手指，紙層會有立體感。','Move the pointer to see the paper layers shift.');
+ $('#passT').textContent=T('學習護照','Learning passport');
+ const st=LS(KEY)||{};
+ $('#hots').innerHTML=HOT.map((h,i)=>`<button class="hot ${st[i]?'seen':''}" data-i="${i}" style="left:${h.x}%;top:${h.y}%" aria-label="${T(h.sz,h.se)}">${T(h.z,h.e)}</button>`).join('');
+ $('#stamps').innerHTML=HOT.map((h,i)=>`<span class="stamp ${st[i]?'on':''}">${T(h.sz,h.se)}</span>`).join('');
+ $('#pcard').innerHTML=cur<0?`<p>${T('從「經」開始，點左邊的圓點。','Start with the dot on the book.')}</p>`:BODY[cur]();
+ document.querySelectorAll('.hot').forEach(b=>b.onclick=()=>open(+b.dataset.i));
+ renderQuiz();
+ $('#yd').innerHTML=`<summary>${T('原典對照','Source notes')}</summary><ol>
+<li>${T('白話解另記路祖生於「清道光二十八年夏曆四月二十四日（1849 年 5 月 18 日）」。依曆法換算，道光二十八年四月二十四日為 1848 年 5 月 26 日；1849 年為道光二十九年，該年四月二十四日為 1849 年 5 月 16 日。','The commentary gives the birth date as Daoguang 28, 4th month 24th (18 May 1849); by calendar conversion that lunar date is 26 May 1848, and 1849 is Daoguang 29.')}</li>
+<li>${T('坊間常見詩題作〈濰縣署中畫竹呈年伯包大中丞括〉，尚待原典核對。','The poem is commonly titled "Painting bamboo at the Weixian office…"; the title awaits verification.')}</li>
+<li>${T('宋．道原《景德傳燈錄》卷二十七作「分身千百億」，載梁貞明二年三月於嶽林寺東廊下示寂前所說（CBETA, T51, no. 2076, p. 434b）。','Jingde Chuandeng Lu, fasc. 27, reads 分身 ("divided bodies"); spoken at Yuelin Temple in 916 (CBETA T51 no. 2076, 434b).')}</li>
+<li>${T('此聯民間流傳版本甚多，或作「笑世間可笑之人」；出處與作者待考。','Many versions of this couplet circulate; source and author unknown.')}</li></ol>`;
+ $('#srcLine').textContent=T('資料來源：鍾權鈞講述：《〈佛說彌勒救苦真經〉白話解》（臺南：龘巨書局；彰化：宏德佛堂倡印，2022 年），頁 16–29。','Source: Chung Chuan-chun, Commentary on the Maitreya Sutra (Tainan, 2022), pp. 16–29. English: AI translation.');
+}
+let cur=-1;
+function open(i){cur=i;$('#pcard').innerHTML=BODY[i]();const st=LS(KEY)||{};st[i]=1;SS(KEY,st);
+ document.querySelectorAll('.hot')[i].classList.add('seen');document.querySelectorAll('.stamp')[i].classList.add('on');
+ if(Object.keys(st).length===5&&!st.done){st.done=1;SS(KEY,st);toast(T('五枚印章集滿了！試試下面的小測驗。','All five stamps! Try the quiz below.'));renderQuiz()}}
+let qi=0,score=0;
+function renderQuiz(){const st=LS(KEY)||{};const w=$('#quizWrap');
+ if(Object.keys(st).filter(k=>k!=='done').length<5){w.innerHTML=`<p class="note">${T('集滿五枚印章後，開放小測驗。','The quiz opens after five stamps.')}</p>`;return}
+ if(qi>=QZ.length){w.innerHTML=`<p><b>${T(`答對 ${score} / ${QZ.length} 題。`,`${score} of ${QZ.length} correct.`)}</b> ${T('想再挑戰，請到學伴說「考我」。','Ask the study companion for more.')}</p><button id="again">${T('再做一次','Again')}</button>`;$('#again').onclick=()=>{qi=0;score=0;renderQuiz()};return}
+ const q=QZ[qi];const opts=shuffle([0,1,2]);
+ w.innerHTML=`<div class="quiz"><b>${T('小測驗','Quiz')} ${qi+1}/${QZ.length}：${T(q[0],q[2])}</b>${opts.map(k=>`<button data-k="${k}">${T(q[1][k],q[3][k])}</button>`).join('')}</div>`;
+ w.querySelectorAll('button').forEach(b=>b.onclick=()=>{const ok=b.dataset.k==='0';if(ok)score++;
+  w.querySelectorAll('button').forEach(x=>{x.disabled=true;x.classList.add(x.dataset.k==='0'?'ok':'no')});
+  const n=document.createElement('button');n.className='pri';n.textContent=T(ok?'答對了！下一題':'再想想，答案已標出。下一題',ok?'Correct! Next':'The answer is marked. Next');n.onclick=()=>{qi++;renderQuiz()};w.appendChild(n)})}
+const p=$('#paper');requestAnimationFrame(()=>setTimeout(()=>p.classList.add('open'),80));
+const lys=[...p.querySelectorAll('.ly')];const mv=(x,y)=>lys.forEach(l=>{const d=+l.dataset.d;l.style.transform=`translate(${x*d}px,${y*d}px)`});
+p.onpointermove=e=>{const b=p.getBoundingClientRect();mv((e.clientX-b.left)/b.width-.5,(e.clientY-b.top)/b.height-.5)};p.onpointerleave=()=>mv(0,0);
+$('#bLang').onclick=()=>{zh=!zh;render()};
+$('#bBig').onclick=()=>{const on=document.body.classList.toggle('big');$('#bBig').setAttribute('aria-pressed',on)};
+$('#bInk').onclick=()=>{const r=document.documentElement,on=r.dataset.skin!=='ink';if(on)r.dataset.skin='ink';else delete r.dataset.skin;$('#bInk').setAttribute('aria-pressed',on)};
+render();
+</script>
+</body>
+</html>

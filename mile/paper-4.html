@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>紙藝小世界・彌勒救苦真經第四課</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fffdf8;--ink:#2a1c12;--soft:#6b5444;--card:#fff;--line:#e7d9c3;--seal:#c3311d}
+:root[data-skin=ink]{--bg:#15171a;--ink:#efe9dd;--soft:#b5ad9f;--card:#1d2024;--line:#33393f;--seal:#e0452f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+body.big{font-size:21px}
+h1,h2,h3,.kai{font-family:"LXGW WenKai TC","Kaiti TC","DFKai-SB",serif;font-weight:700}
+h1{font-size:clamp(28px,4.6vw,42px);line-height:1.2;margin:.2em 0}
+h3{font-size:1.3em;margin:0 0 .4em}
+a{color:inherit}
+button,.btn{font:inherit;cursor:pointer;border-radius:10px;min-height:44px;padding:6px 14px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+button[aria-pressed=true],.pri{background:var(--seal);border-color:var(--seal);color:#fff}
+button:focus-visible,a:focus-visible{outline:3px solid var(--seal);outline-offset:2px}
+.wrap{max-width:1120px;margin:0 auto;padding:18px max(4vw,14px) 60px}
+.sub,.note{color:var(--soft);font-size:.88em}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 18px}
+.grid2{display:grid;grid-template-columns:1.15fr 1fr;gap:22px;align-items:start}
+@media(max-width:820px){.grid2{grid-template-columns:1fr}}
+.paper{position:relative;aspect-ratio:600/440;border-radius:16px;overflow:hidden;perspective:900px;background:linear-gradient(#fbe9c8,#f3d3a0)}
+:root[data-skin=ink] .paper{background:linear-gradient(#24302f,#1a2222)}
+.stage3{position:absolute;inset:0;transform-style:preserve-3d;transform-origin:50% 100%;transform:rotateX(88deg);transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.paper.open .stage3{transform:rotateX(0)}
+.ly{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 5px 3px #0003);transition:transform .3s}
+.hot{position:absolute;transform:translate(-50%,-50%);width:48px;height:48px;min-height:0;padding:0;border-radius:50%;justify-content:center;background:#fff;border:2px solid var(--seal);color:var(--seal);font:700 18px "LXGW WenKai TC",serif;box-shadow:0 0 0 0 #c3311d88;animation:pulse 2.4s infinite;z-index:3}
+.hot.seen{background:var(--seal);color:#fff;animation:none}
+@keyframes pulse{70%{box-shadow:0 0 0 12px #c3311d00}100%{box-shadow:0 0 0 0 #c3311d00}}
+@media(prefers-reduced-motion:reduce){.hot{animation:none}.stage3{transition:none}}
+.box{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:16px 18px}
+.pcard{min-height:240px}
+blockquote{font-family:"LXGW WenKai TC",serif;font-size:1.25em;margin:.4em 0;padding:.3em .8em;border-inline-start:4px solid var(--seal);background:color-mix(in srgb,var(--seal) 6%,transparent)}
+.stamps{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px}
+.stamp{width:60px;height:60px;border-radius:8px;display:grid;place-items:center;font:700 13px/1.15 "LXGW WenKai TC",serif;text-align:center;border:2px dashed var(--line);color:var(--soft);transition:transform .3s}
+.stamp.on{border:2px solid var(--seal);color:var(--seal);transform:rotate(-6deg)}
+table{border-collapse:collapse;width:100%;font-size:.92em}
+td,th{border-bottom:1px solid var(--line);padding:6px 4px;text-align:start;vertical-align:top}
+sup.fn{font-size:.62em;color:#9a8a7a}
+.quiz button{display:flex;width:100%;margin:6px 0;text-align:start}
+.quiz button.ok{border-color:#3d8a4f;background:#e6f4ea;color:#1d4d2a}
+.quiz button.no{border-color:#b9a99a;opacity:.7}
+details.yd{margin-top:28px;color:var(--soft);font-size:.86em;border-top:1px solid var(--line);padding-top:10px}
+details.yd summary{cursor:pointer}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--seal);color:#fff;padding:10px 18px;border-radius:999px;opacity:0;transition:opacity .3s;pointer-events:none}
+.toast.show{opacity:1}
+</style>
+</head>
+<body>
+<a class="backlink" href="../index.html#world" style="position:fixed;top:10px;right:12px;z-index:50;background:#fffaf0;border:1.5px solid #e7d9c3;border-radius:999px;padding:6px 14px;font:14px 'Noto Sans TC',sans-serif;color:#2a1c12;text-decoration:none">← 明煌書院</a>
+<div class="wrap">
+<div class="sub" id="crumb"></div>
+<div id="aiNote" hidden style="background:#fff4d6;border:1px solid #e7c97a;border-radius:10px;padding:6px 12px;font-size:.88em;margin:6px 0">This page was translated with AI assistance and is under review.</div>
+<h1 id="ttl"></h1>
+<div class="sub" id="lead"></div>
+<div class="bar">
+<button id="bLang">EN</button><button id="bBig" aria-pressed="false"></button><button id="bInk" aria-pressed="false"></button>
+<a class="btn pri" id="bVid" target="_blank" rel="noopener" href="https://youtu.be/Rhr5sQmR4CE"></a>
+</div>
+
+<div class="grid2">
+<div>
+<div class="paper" id="paper"><div class="stage3">
+<!-- 北方夜空：北斗七寶星與北極星 -->
+<svg class="ly" data-d="3" viewBox="0 0 600 440" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<rect x="0" y="0" width="600" height="200" fill="#26324a" opacity=".16"/>
+<g fill="#d39b2a"><circle cx="380" cy="44" r="5"/><circle cx="410" cy="58" r="4.5"/><circle cx="440" cy="56" r="4.5"/><circle cx="466" cy="70" r="4.5"/><circle cx="476" cy="100" r="4.5"/><circle cx="510" cy="106" r="4.5"/><circle cx="518" cy="76" r="4.5"/></g>
+<g stroke="#d39b2a" stroke-width="1.4" opacity=".6" fill="none"><path d="M380 44 L410 58 L440 56 L466 70 L476 100 L510 106 L518 76 L466 70"/></g>
+<g transform="translate(548 30)"><path d="M0 -10 L3 -3 L10 0 L3 3 L0 10 L-3 3 L-10 0 L-3 -3Z" fill="#f4cf63"/></g>
+<g fill="#d9b46a" opacity=".8"><circle cx="300" cy="30" r="2"/><circle cx="250" cy="64" r="2"/><circle cx="340" cy="20" r="2"/><circle cx="200" cy="40" r="2"/></g>
+</svg>
+<!-- 皂旗與祥雲 -->
+<svg class="ly" data-d="7" viewBox="0 0 600 440" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<g transform="translate(110 150)"><path d="M0 0 V170" stroke="#6b4a2c" stroke-width="5"/><path d="M3 4 Q50 -8 92 12 Q70 40 96 70 Q50 56 3 70Z" fill="#2f3338"/><path d="M28 24 q14 -10 30 0 q-14 10 -30 0z" fill="#8c9096" opacity=".5"/></g>
+<g transform="translate(300 120)" fill="#f7efe0" stroke="#c9b28a" stroke-width="1.5"><path d="M-70 10 q0 -26 30 -22 q10 -24 40 -12 q28 -16 44 12 q30 -2 26 22z"/></g>
+<path d="M0 300 Q300 270 600 300 V440 H0Z" fill="#d9a25c"/>
+</svg>
+<!-- 四海：浪與龍身 -->
+<svg class="ly" data-d="10" viewBox="0 0 600 440" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<path d="M0 330 Q75 300 150 330 T300 330 T450 330 T600 330 V440 H0Z" fill="#8fb9b6"/>
+<g fill="none" stroke="#e9f3f1" stroke-width="3" stroke-linecap="round"><path d="M40 330 q20 -16 40 0"/><path d="M200 334 q20 -16 40 0"/><path d="M380 330 q20 -16 40 0"/></g>
+<g transform="translate(160 250)"><path d="M0 40 C40 0 80 60 120 20 S180 0 200 30" stroke="#5f9a72" stroke-width="16" fill="none" stroke-linecap="round"/><path d="M0 40 C40 0 80 60 120 20 S180 0 200 30" stroke="#a8d0a0" stroke-width="4" fill="none" stroke-dasharray="6 8"/><circle cx="202" cy="28" r="13" fill="#5f9a72"/><circle cx="206" cy="24" r="2.4" fill="#2a1c12"/><path d="M210 18 l12 -12 M214 22 l14 -6" stroke="#c4a24a" stroke-width="2.5"/></g>
+</svg>
+<!-- 前景：雨打荷花與經卷 -->
+<svg class="ly" data-d="15" viewBox="0 0 600 440" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<path d="M0 395 Q300 365 600 395 V440 H0Z" fill="#f6e3c0"/>
+<g stroke="#9cc3e0" stroke-width="2" stroke-linecap="round" opacity=".8"><path d="M505 240 l-6 14"/><path d="M535 226 l-6 14"/><path d="M565 242 l-6 14"/><path d="M520 266 l-6 14"/><path d="M552 272 l-6 14"/></g>
+<g transform="translate(535 372)"><path d="M0 0 V-62" stroke="#5f8a4e" stroke-width="3"/><path d="M0 -62 q-26 -4 -34 -26 q24 2 34 26z" fill="#f2a7b5"/><path d="M0 -62 q-10 -22 4 -40 q10 20 -4 40z" fill="#f6c0ca"/><path d="M0 -62 q22 -8 30 -28 q-22 4 -30 28z" fill="#f2a7b5"/><ellipse cx="-40" cy="-6" rx="30" ry="9" fill="#6f9a6a"/></g>
+<g transform="translate(232 362)"><rect x="0" y="0" width="96" height="26" rx="4" fill="#f0e0b8" stroke="#a37a16" stroke-width="2"/><circle cx="0" cy="13" r="13" fill="#c79a5b" stroke="#8a5a33" stroke-width="2"/><circle cx="96" cy="13" r="13" fill="#c79a5b" stroke="#8a5a33" stroke-width="2"/><path d="M20 9 h56 M20 17 h40" stroke="#b08850" stroke-width="2"/></g>
+</svg>
+<div id="hots"></div>
+</div></div>
+<p class="note" id="tip"></p>
+</div>
+
+<div>
+<div class="box pcard"><div id="pcard"></div></div>
+<div class="box" style="margin-top:14px">
+<b id="passT"></b><div class="stamps" id="stamps"></div>
+<div id="quizWrap"></div>
+</div>
+</div>
+</div>
+
+<details class="yd" id="yd"></details>
+<p class="note" id="srcLine" style="margin-top:14px"></p>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+let zh=true;const $=s=>document.querySelector(s);const T=(a,b)=>zh?a:b;
+const LS=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}},SS=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const KEY='mh-stamps-mile4';
+const HOT=[
+ {x:78,y:16,z:'星',e:'Stars',sz:'七寶星',se:'Seven stars'},
+ {x:24,y:44,z:'旗',e:'Flag',sz:'皂旗',se:'Black flag'},
+ {x:52,y:56,z:'龍',e:'Dragon',sz:'四海龍王',se:'Dragon kings'},
+ {x:47,y:80,z:'卷',e:'Scroll',sz:'大藏經',se:'Canon'},
+ {x:80,y:56,z:'荷',e:'Lotus',sz:'雨打荷花',se:'Lotus in rain'}];
+const BODY=[
+()=>T(`<h3>北辰與真武</h3><blockquote>五百靈官緊隨跟，北方真武為將帥。</blockquote><p>講師說，以修道人來講，人身五官就是五百靈官；修行人要管好自身之五官，就等於五百靈官緊緊跟隨真武大帝。</p><p>《論語》：「為政以德，譬如北辰，居其所而眾星拱之。」<sup class="fn">1</sup>晚上迷路了，要找北極星；在人間修行，我們的良心燈就是北極星。真武大帝本是玄武大帝，因為要避開宋朝皇帝名字而改為真武<sup class="fn">2</sup>。北方屬水，水之德性就是智慧；沒有智慧的慈悲，是無法達到圓滿境界的。</p><p><b>頭頂森羅七寶星</b>：七寶星有如北斗七星於夜晚指明前方，有如人之五眼（肉眼、天眼、慧眼、法眼、佛眼）<sup class="fn">3</sup>打開，就能看清一切妖魔。</p><p class="note">白話解頁 120–128</p>`,
+ `<h3>The Pole Star and the Perfected Warrior</h3><p>The five hundred spirit officers, says the lecturer, are our own five senses: keep them in hand and they follow the Perfected Warrior of the North.</p><p>"He who governs by virtue is like the Pole Star, which keeps its place while all the stars turn towards it."<sup class="fn">1</sup> Lost at night, find the Pole Star; in life, conscience is that star. The deity was renamed from Xuanwu to Zhenwu under the Song to avoid a sacred name.<sup class="fn">2</sup> The North is water, and water's virtue is wisdom: compassion without wisdom is never complete.</p><p>The seven stars overhead are like the five eyes<sup class="fn">3</sup> opening, seeing every demon clearly.</p><p class="note">Commentary pp. 120–128</p>`),
+()=>T(`<h3>皂旗與六城門</h3><blockquote>青臉紅髮顯神通，扯起皂旗遮日月。</blockquote><p>玄武神獸是龜蛇同體，又名龜蛇二將，原是掌管水、火魔王；水者坎也、火者離也。真武大帝降伏此魔王，正代表修道人能抽坎添離，達本還原。</p><p>真武大帝的黑色令旗叫皂旗，揮舞起來能遮蔽日月。講師說，人類以血心做主，把良心都遮蔽，世界就會變成天昏地暗、日月無光。</p><p><b>肅清諸惡掛甲兵</b>：六賊就是眼、耳、鼻、舌、身、意，能偷家寶<sup class="fn">4</sup>；修行人要守護好自心之六城門。讓良心當自身聖君，行住坐臥皆不離自性，所謂「仁者無敵」<sup class="fn">5</sup>。</p><p class="note">白話解頁 126–129</p>`,
+ `<h3>The black flag and the six gates</h3><p>The tortoise-and-snake generals once ruled water and fire, kan and li. Taming them means reversing that pull and returning to the source.</p><p>When the black flag waves, sun and moon go dark: when people let the "blood heart" rule and hide their conscience, the world turns dark too.</p><p>The six thieves, eye, ear, nose, tongue, body and mind, steal the family treasure;<sup class="fn">4</sup> guard the six city gates of the heart. "The benevolent have no enemies."<sup class="fn">5</sup></p><p class="note">Commentary pp. 126–129</p>`),
+()=>T(`<h3>四海龍王與十方天兵</h3><blockquote>四海龍王來助道，各駕祥雲去騰空。</blockquote><p><b>搭救</b>有兩層：搭救生靈，是仙佛在災難中應機搭救肉身；搭救性靈，是上天降道，讓吾人早日解脫生死輪迴之苦。</p><p>講師說「龍從雨，虎從風」<sup class="fn">6</sup>，這是以前山中獵人之經驗。道與劫同降人間：有人負責降道，就有人負責降災；所謂助道有分明與暗之形式。</p><p><b>十方天兵護佛駕</b>：十方就是上、下、東、西、南、北，再加東南、東北、西南、西北<sup class="fn">7</sup>。大劫過後，人類學會包容與寬恕，更加重視精神世界，九六原佛子在龍華大會聽聞無上妙法。</p><p class="note">白話解頁 129–134</p>`,
+ `<h3>The dragon kings and the heavenly host</h3><p>Rescue has two layers: saving the body in disaster, and saving the spirit from the cycle of rebirth.</p><p>"Dragons bring rain, tigers bring wind,"<sup class="fn">6</sup> says the lecturer, as the old hunters knew. The Way and the trials come down together; some help openly, some unseen.</p><p>The ten directions<sup class="fn">7</sup> send their hosts to guard Maitreya. After the great trial, people learn forgiveness and turn to the life of the spirit.</p><p class="note">Commentary pp. 129–134</p>`),
+()=>T(`<h3>三陽彌勒與當來大藏經</h3><blockquote>轉到三陽彌勒尊，傳下當來大藏經。</blockquote><table><tr><th>誰來宏法</th><td>各階層人士，人人都能在家修行</td></tr><tr><th>在哪裡</th><td>家庭佛堂，修道就是日常生活一部分</td></tr><tr><th>講什麼</th><td>強調入世，生活中如何自我實踐及自我修煉</td></tr></table><p>無皇就是老母娘；下生有兩層意義：你我都是下凡的原佛子，也專指彌勒佛投胎人間，舉辦龍華大會。</p><p>講師說，以前的大藏經是人一筆一筆寫出來的，甚占空間<sup class="fn">8</sup>；未來的大藏經卻不用文字、不占空間——「真經不在紙上誦，紙上覓經枉功夫」，未來的大藏經其實就是我們的良心。</p><p class="note">白話解頁 135–141</p>`,
+ `<h3>Maitreya's era and the canon to come</h3><table><tr><th>Who</th><td>People from every walk of life, practising at home</td></tr><tr><th>Where</th><td>Household shrines, part of daily life</td></tr><tr><th>What</th><td>Living the teaching in the world</td></tr></table><p>"Descending to be born" means both that we all came down from home and that Maitreya is born among us.</p><p>Old canons were copied by hand and filled whole halls;<sup class="fn">8</sup> the canon to come needs no paper: it is our own conscience.</p><p class="note">Commentary pp. 135–141</p>`),
+()=>T(`<h3>雨打荷花鳳點頭</h3><blockquote>持念兩遍得超生……念起真言歸佛令。</blockquote><p>師尊說過，三界猶如火宅<sup class="fn">9</sup>。人間有三大苦：自然災害之苦、肉身所造之苦、與人群相處所成之苦。</p><table><tr><th>南無</th><td>遇難時一心呼救、佛菩薩伸出援手，彼此信任<sup class="fn">10</sup></td></tr><tr><th>天元</th><td>天時，已到三期收圓</td></tr><tr><th>太保</th><td>位列三公<sup class="fn">11</sup>；白陽期為彌勒佛</td></tr><tr><th>阿彌陀</th><td>無量壽、無量光<sup class="fn">12</sup></td></tr></table><p>荷花一個點頭，就把積在葉上的雨水卸掉了：不管外面風雨多大，大劫當前就要把握良機。人間一生修道只算半圓，歸空後回返理天，與老母娘團圓，才算全圓。</p><p class="note">白話解頁 142–151</p>`,
+ `<h3>Rain on the lotus</h3><p>"The three realms are a house on fire."<sup class="fn">9</sup> Life brings three sufferings: disasters, the body, and other people.</p><table><tr><th>Namo</th><td>Calling out in danger, trusting the one who saves<sup class="fn">10</sup></td></tr><tr><th>Tianyuan</th><td>The season of the final gathering</td></tr><tr><th>Taibao</th><td>One of the Three Excellencies;<sup class="fn">11</sup> in this era, Maitreya</td></tr><tr><th>Amitā</th><td>Boundless life and light<sup class="fn">12</sup></td></tr></table><p>A lotus nods and the rain slides off: whatever the storm, seize the moment. A lifetime of practice is half the circle; returning home completes it.</p><p class="note">Commentary pp. 142–151</p>`)];
+const QZ=[
+ ['講師說「五百靈官」在修道人身上是指？',['人身五官','五臟六腑','五根手指'],'In us, the "five hundred spirit officers" are…',['The five senses','The inner organs','The five fingers']],
+ ['講師說「頭頂森羅七寶星」的七寶星有如？',['北斗七星','七種寶石','七位神明'],'The "seven treasure stars" are like…',['The Big Dipper','Seven jewels','Seven deities']],
+ ['《法華經》說「三界無安，猶如」什麼？',['火宅','苦海','牢獄'],'Lotus Sutra: "The three realms are unsafe, like a…"',['House on fire','Sea of woe','Prison']]];
+function shuffle(a){return a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(v=>v[1])}
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200)}
+function render(){
+ document.documentElement.lang=zh?'zh-Hant-TW':'en';
+ $('#aiNote').hidden=zh;
+ $('#crumb').textContent=T('明煌書院・書院世界・紙藝小世界','Minghuang Academy · Worlds · Paper world');
+ $('#ttl').textContent=T('《佛說彌勒救苦真經》第四課：北方真武與雨打荷花','Maitreya Sutra, lesson 4: the Northern Warrior and the lotus in the rain');
+ $('#lead').textContent=T('點畫面上的五個圓點，一頁看完第四課重點（經文第 44–72 句及結句）；集滿五枚印章，再做三題小測驗。','Tap the five dots to see the lesson; collect five stamps, then try three questions. English: AI translation.');
+ $('#bLang').textContent=zh?'EN':'中文';$('#bBig').textContent=T('大字','Large text');$('#bInk').textContent=T('夜讀','Night');
+ $('#bVid').textContent=T('看第四回講解（流通版）','Watch lesson 4');
+ $('#tip').textContent=T('移動滑鼠或手指，紙層會有立體感。','Move the pointer to see the paper layers shift.');
+ $('#passT').textContent=T('學習護照','Learning passport');
+ const st=LS(KEY)||{};
+ $('#hots').innerHTML=HOT.map((h,i)=>`<button class="hot ${st[i]?'seen':''}" data-i="${i}" style="left:${h.x}%;top:${h.y}%" aria-label="${T(h.sz,h.se)}">${T(h.z,h.e)}</button>`).join('');
+ $('#stamps').innerHTML=HOT.map((h,i)=>`<span class="stamp ${st[i]?'on':''}">${T(h.sz,h.se)}</span>`).join('');
+ $('#pcard').innerHTML=cur<0?`<p>${T('從北斗七寶星開始，五個圓點順序不拘。','Start with the seven stars; any order works.')}</p>`:BODY[cur]();
+ document.querySelectorAll('.hot').forEach(b=>b.onclick=()=>open(+b.dataset.i));
+ renderQuiz();
+ $('#yd').innerHTML=`<summary>${T('原典對照','Source notes')}</summary><ol>
+<li>${T('《論語．為政》原典作「居其所，而眾星共之」；「共」讀如「拱」，環向之義。','Analects, "Wei zheng"; the received text writes 共, read as 拱, "to face towards".')}</li>
+<li>${T('宋趙彥衛《雲麓漫鈔》載北宋祥符間避聖祖諱，改「元（玄）武」為「真武」；卷次與逐字原文待查。','Zhao Yanwei, Yunlu manchao, records the Song taboo change; exact passage awaits checking.')}</li>
+<li>${T('《金剛般若波羅蜜經》：「如來有肉眼……天眼……慧眼……法眼……佛眼。」（CBETA, T08, no. 235, p. 751b）','Diamond Sutra (CBETA T08 no. 235, 751b).')}</li>
+<li>${T('《楞嚴經》卷四：「則汝現前眼、耳、鼻、舌、及與身、心，六為賊媒，自劫家寶。」（CBETA, T19, no. 945, p. 122c）','Śūraṅgama Sūtra, fasc. 4 (CBETA T19 no. 945, 122c).')}</li>
+<li>${T('《孟子．梁惠王上》：「故曰：『仁者無敵。』」','Mencius, "King Hui of Liang I".')}</li>
+<li>${T('《周易．乾．文言》原作「雲從龍，風從虎」。','Yijing, Qian, "Wenyan": "Clouds follow the dragon, wind follows the tiger."')}</li>
+<li>${T('《楞嚴經》卷四：「東、西、南、北、東南、西南、東北、西北、上、下為界。」（CBETA, T19, no. 945, p. 122c）','Śūraṅgama Sūtra, fasc. 4 (CBETA T19 no. 945, 122c).')}</li>
+<li>${T('講師所說故宮所藏《龍藏》之版本、年代，尚待核對。','The palace-museum canon the lecturer mentions awaits checking.')}</li>
+<li>${T('《妙法蓮華經．譬喻品》：「三界無安，猶如火宅，眾苦充滿，甚可怖畏。」（CBETA, T09, no. 262, p. 14c）','Lotus Sutra, "Parable" chapter (CBETA T09 no. 262, 14c).')}</li>
+<li>${T('講師稱出《五戒經》；今見隋智顗《妙法蓮華經文句》卷四轉引：「《五戒經》稱驚怖，驚怖者正可施佛也。生死險難實可驚怖……」（CBETA, T34, no. 1718, p. 57b）','Cited from the "Five Precepts Sutra" in Zhiyi\'s Fahua wenju, fasc. 4 (CBETA T34 no. 1718, 57b).')}</li>
+<li>${T('《尚書．周官》：「立太師、太傅、太保，茲惟三公。」原典中太保為官名。','Shangshu, "Zhou guan": the Grand Guardian is an office, one of the Three Excellencies.')}</li>
+<li>${T('《佛說阿彌陀經》：「彼佛光明無量……是故號為阿彌陀。……彼佛壽命及其人民，無量無邊阿僧祇劫，故名阿彌陀。」（CBETA, T12, no. 366, p. 347a）','Amitābha Sūtra (CBETA T12 no. 366, 347a).')}</li></ol>`;
+ $('#srcLine').textContent=T('資料來源：鍾權鈞講述：《〈佛說彌勒救苦真經〉白話解》（臺南：龘巨書局；彰化：宏德佛堂倡印，2022 年），頁 120–151。','Source: Chung Chuan-chun, Commentary on the Maitreya Sutra (Tainan, 2022), pp. 120–151. English: AI translation.');
+}
+let cur=-1;
+function open(i){cur=i;$('#pcard').innerHTML=BODY[i]();const st=LS(KEY)||{};st[i]=1;SS(KEY,st);
+ document.querySelectorAll('.hot')[i].classList.add('seen');document.querySelectorAll('.stamp')[i].classList.add('on');
+ if(Object.keys(st).length===5&&!st.done){st.done=1;SS(KEY,st);toast(T('五枚印章集滿了！試試下面的小測驗。','All five stamps! Try the quiz below.'));renderQuiz()}}
+let qi=0,score=0;
+function renderQuiz(){const st=LS(KEY)||{};const w=$('#quizWrap');
+ if(Object.keys(st).filter(k=>k!=='done').length<5){w.innerHTML=`<p class="note">${T('集滿五枚印章後，開放小測驗。','The quiz opens after five stamps.')}</p>`;return}
+ if(qi>=QZ.length){w.innerHTML=`<p><b>${T(`答對 ${score} / ${QZ.length} 題。`,`${score} of ${QZ.length} correct.`)}</b> ${T('想再挑戰，請到學伴說「考我」。','Ask the study companion for more.')}</p><button id="again">${T('再做一次','Again')}</button>`;$('#again').onclick=()=>{qi=0;score=0;renderQuiz()};return}
+ const q=QZ[qi];const opts=shuffle([0,1,2]);
+ w.innerHTML=`<div class="quiz"><b>${T('小測驗','Quiz')} ${qi+1}/${QZ.length}：${T(q[0],q[2])}</b>${opts.map(k=>`<button data-k="${k}">${T(q[1][k],q[3][k])}</button>`).join('')}</div>`;
+ w.querySelectorAll('button').forEach(b=>b.onclick=()=>{const ok=b.dataset.k==='0';if(ok)score++;
+  w.querySelectorAll('button').forEach(x=>{x.disabled=true;x.classList.add(x.dataset.k==='0'?'ok':'no')});
+  const n=document.createElement('button');n.className='pri';n.textContent=T(ok?'答對了！下一題':'再想想，答案已標出。下一題',ok?'Correct! Next':'The answer is marked. Next');n.onclick=()=>{qi++;renderQuiz()};w.appendChild(n)})}
+const p=$('#paper');requestAnimationFrame(()=>setTimeout(()=>p.classList.add('open'),80));
+const lys=[...p.querySelectorAll('.ly')];const mv=(x,y)=>lys.forEach(l=>{const d=+l.dataset.d;l.style.transform=`translate(${x*d}px,${y*d}px)`});
+p.onpointermove=e=>{const b=p.getBoundingClientRect();mv((e.clientX-b.left)/b.width-.5,(e.clientY-b.top)/b.height-.5)};p.onpointerleave=()=>mv(0,0);
+$('#bLang').onclick=()=>{zh=!zh;render()};
+$('#bBig').onclick=()=>{const on=document.body.classList.toggle('big');$('#bBig').setAttribute('aria-pressed',on)};
+$('#bInk').onclick=()=>{const r=document.documentElement,on=r.dataset.skin!=='ink';if(on)r.dataset.skin='ink';else delete r.dataset.skin;$('#bInk').setAttribute('aria-pressed',on)};
+render();
+</script>
+</body>
+</html>

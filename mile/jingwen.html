@@ -135,7 +135,8 @@ function pick(i,scroll=true){
  const [t,h,p]=L[i],H=HUI[h];
  document.getElementById('iT').textContent=t;
  document.getElementById('iM').textContent='第 '+(i+1)+' 句　・　'+H[0]+'講解'+(p?'　・　《白話解》頁 '+p:'');
- document.getElementById('iR').innerHTML='<a class="btn" target="_blank" rel="noopener" href="https://youtu.be/'+H[3]+'">看'+H[0]+'講解影片</a> <button id="iX">關閉</button>';
+ const PG=i<2?['paper-1.html','第一課']:i<10?['paper-1b.html','第一課（下）']:i<16?['paper-2.html','第二課']:i<43?['paper-3.html','第三課']:['paper-4.html','第四課'];
+ document.getElementById('iR').innerHTML='<a class="btn" target="_blank" rel="noopener" href="https://youtu.be/'+H[3]+'">看'+H[0]+'講解影片</a> <a class="btn" href="../index.html#v-mile-'+(127+h)+'">講述綱要</a> <a class="btn" href="'+PG[0]+'">紙藝小世界：'+PG[1]+'</a> <button id="iX">關閉</button>';
  document.getElementById('iX').onclick=()=>{document.getElementById('info').classList.remove('show');document.querySelectorAll('.ju.on').forEach(e=>e.classList.remove('on'));cur=-1};
  document.getElementById('info').classList.add('show');
 }

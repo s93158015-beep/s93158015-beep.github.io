@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>學天臺：河圖五德・書院世界</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#2a1c12;--soft:#6b5444;--line:#e7d9c3;--seal:#c3311d;--bg:#fffdf8}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+h1,h2,.kai{font-family:"LXGW WenKai TC","Kaiti TC","DFKai-SB",serif;font-weight:700}
+h1{font-size:clamp(28px,4.6vw,42px);margin:.15em 0;line-height:1.2}
+.wrap{max-width:1120px;margin:0 auto;padding:18px max(4vw,14px) 50px}
+.sub,.note{color:var(--soft);font-size:.88em}
+button,.btn{font:inherit;cursor:pointer;border-radius:10px;min-height:44px;padding:6px 16px;border:1.5px solid var(--line);background:#fff;color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.pri{background:var(--seal);border-color:var(--seal);color:#fff}
+button:focus-visible,a:focus-visible{outline:3px solid var(--seal);outline-offset:2px}
+.stage{position:relative;height:min(72vh,620px);min-height:420px;border-radius:16px;overflow:hidden;background:#120d09;touch-action:none;margin-top:12px}
+.stage canvas{display:block;width:100%;height:100%}
+.hud{position:absolute;left:0;right:0;bottom:0;padding:16px;background:linear-gradient(transparent,#120d09ee 40%);color:#f6ead2;pointer-events:none}
+.hud .q{font-family:"LXGW WenKai TC",serif;font-size:clamp(18px,2.6vw,25px);line-height:1.6;max-width:46em}
+.hud .src{font-size:.78em;opacity:.75;margin-top:2px}
+.hud .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;pointer-events:auto}
+.hud button{background:#fffaf0;border-color:#fffaf0}
+.hud button.pri{background:var(--seal);border-color:var(--seal);color:#fff}
+.snap{position:absolute;left:50%;top:50%;width:20px;height:20px;margin:-10px;border:3px solid #ffd36b;border-radius:50%;opacity:0;pointer-events:none}
+.snap.go{animation:ring 1.1s ease-out}
+@keyframes ring{0%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(28)}}
+.steps{display:flex;gap:6px;position:absolute;top:12px;left:12px;pointer-events:none}
+.steps span{width:28px;height:6px;border-radius:3px;background:#ffffff40}
+.steps span.on{background:#ffd36b}
+.fallback{position:absolute;inset:0;display:none;place-items:center;color:#f3e3c8;padding:24px;text-align:center}
+.box{border:1.5px solid var(--line);border-radius:14px;padding:16px 18px;margin-top:18px;background:#fff}
+@media(prefers-reduced-motion:reduce){.snap.go{animation:none}}
+.lbl{position:absolute;top:12px;right:12px;color:#f6ead2;font:700 15px "LXGW WenKai TC",serif;background:#0006;padding:4px 10px;border-radius:8px;pointer-events:none}
+</style>
+</head>
+<body>
+<a class="backlink" href="../index.html#world" style="position:fixed;top:10px;right:12px;z-index:50;background:#fffaf0;border:1.5px solid #e7d9c3;border-radius:999px;padding:6px 14px;font:14px 'Noto Sans TC',sans-serif;color:#2a1c12;text-decoration:none">← 明煌書院</a>
+<div class="wrap">
+<div class="sub">明煌書院・書院世界・大學學天臺</div>
+<h1>學天臺：河圖五德</h1>
+<div class="sub">王覺一祖師說「大學者，學大也；惟天為大」。拖曳可環視四周；按下方按鈕，依序走過三綱領。</div>
+
+<div class="stage" id="stage">
+<div class="steps" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+<div class="lbl" id="lbl"></div>
+<div class="fallback" id="fb"></div>
+<div class="hud" aria-live="polite"><div class="q" id="q"></div><div class="src" id="src"></div><div class="row" id="row"></div></div>
+</div>
+
+<div class="box">
+<h2 style="margin:0 0 .3em">講師怎麼說</h2>
+<p>講師依王覺一祖師《大學解》說明：天有理天、氣天、象天，人性也有理性、氣性、質性之別。「理本無象，天現河圖以象之」：一六北水為智，二七南火為禮，三八東木為仁，四九西金為義，五十中土為信。道場請壇獻香禮的站位次序，也暗合河圖五德。先明自己的明德，再推己及人，最後止於至善，不遷不退。</p>
+<p class="note">鍾權鈞講述、孟穎整編：《王覺一祖師〈大學解〉講述》（靝巨書局，校對稿），頁 13–67。<a href="paper-1.html">看紙藝小世界</a>・<a href="text.html">讀全文（朱熹章句）</a></p>
+<p class="note">河圖依傳統圖式：上南下北、左東右西；奇數（天數）為白點，偶數（地數）為黑點，共五十五點。畫面為意境表現，不繪聖像與人物。</p>
+</div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const STEPS=[
+ {q:'大學者，學大也。何謂大？惟天為大。天可學乎？曰可。',s:'王覺一祖師《大學解》；講述頁 13',l:'學天',b:[['三天之分','pri',()=>go(1)]]},
+ {q:'天有理天、氣天、象天之分，故性有理性、氣性、質性之別，而心亦有道心、人心、血肉之心之不同。',s:'王覺一祖師《大學解》；講述頁 17–18',l:'理・氣・象',b:[['在明明德','pri',()=>go(2)]]},
+ {q:'明德雖人人本有，然拘於氣稟，蔽於物欲，大都有而不知其有。',s:'中央五點為土、為信，統四端、兼萬善，為性心之本體；講述頁 21、26',l:'明明德',b:[['在親民','pri',()=>go(3)]]},
+ {q:'經文親字讀新者，非親不新。……親與新，一而二，二而一也。',s:'自明其明德，再推及於人；講述頁 29–34',l:'親民',b:[['在止於至善','pri',()=>go(4)]]},
+ {q:'止之則狂可作聖，不止則聖可作狂。……易曰：艮者止也，兼山艮，君子以思不出其位。',s:'艮卦兩山相重；講師說「艮」字加一點即「良」。講述頁 63–64',l:'止於至善',b:[['重新開始','',()=>go(0)],['看紙藝小世界','',()=>location.href='paper-1.html']]}];
+const $=s=>document.querySelector(s);
+let step=0,setStep3d=()=>{};
+function hud(){const S=STEPS[step];$('#q').textContent=S.q;$('#src').textContent=S.s;$('#lbl').textContent=S.l;
+ $('#row').innerHTML='';S.b.forEach(([t,c,f])=>{const b=document.createElement('button');b.textContent=t;if(c)b.className=c;b.onclick=f;$('#row').appendChild(b)});
+ document.querySelectorAll('.steps span').forEach((e,i)=>e.classList.toggle('on',i<=step))}
+function go(n){step=n;hud();setStep3d(n)}
+hud();
+
+(function(){
+ const box=$('#stage');
+ let ok=!!window.THREE;try{const c=document.createElement('canvas');ok=ok&&!!(c.getContext('webgl')||c.getContext('experimental-webgl'))}catch(e){ok=false}
+ if(!ok){const f=$('#fb');f.style.display='grid';f.textContent='此裝置無法顯示 3D 畫面，請依下方文字與按鈕閱讀五個段落。';return}
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const r=new THREE.WebGLRenderer({antialias:true});r.setPixelRatio(Math.min(devicePixelRatio,2));box.prepend(r.domElement);
+ const sc=new THREE.Scene();sc.background=new THREE.Color(0x15203a);sc.fog=new THREE.Fog(0x15203a,40,140);
+ const cam=new THREE.PerspectiveCamera(55,1,.1,400);
+ sc.add(new THREE.HemisphereLight(0xdfe9ff,0x2a2418,.75));
+ const sun=new THREE.DirectionalLight(0xfff0d0,.6);sun.position.set(-20,30,20);sc.add(sun);
+ const M=(c,o={})=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.8},o));
+ const ground=new THREE.Mesh(new THREE.CircleGeometry(90,64),M(0x4f6b4a));ground.rotation.x=-Math.PI/2;sc.add(ground);
+ // 星空
+ const SN=reduce?300:900,sg=new THREE.BufferGeometry(),sp=new Float32Array(SN*3);
+ for(let i=0;i<SN;i++){const a=Math.random()*Math.PI*2,e=.15+Math.random()*1.3,R=120;sp[i*3]=Math.cos(a)*Math.cos(e)*R;sp[i*3+1]=Math.sin(e)*R;sp[i*3+2]=Math.sin(a)*Math.cos(e)*R}
+ sg.setAttribute('position',new THREE.BufferAttribute(sp,3));sc.add(new THREE.Points(sg,new THREE.PointsMaterial({color:0xfff6d8,size:.6})));
+ // 臺座
+ const plat=new THREE.Mesh(new THREE.CylinderGeometry(15,16,1,8),M(0xd8c9a8));plat.position.y=.5;sc.add(plat);
+ const plat2=new THREE.Mesh(new THREE.CylinderGeometry(13.6,13.6,.06,8),M(0xefe3c6));plat2.position.y=1.03;sc.add(plat2);
+ // 河圖：上南(-z) 下北(+z) 左東(-x) 右西(+x)；奇白偶黑
+ const stones=[];const wM=()=>M(0xfafafa,{emissive:0xffd36b,emissiveIntensity:0}),bM=()=>M(0x2a2622,{emissive:0xffd36b,emissiveIntensity:0});
+ function row(n,cx,cz,dx,dz,white,ring){for(let i=0;i<n;i++){const s=new THREE.Mesh(new THREE.CylinderGeometry(.42,.42,.22,20),white?wM():bM());
+  s.position.set(cx+(i-(n-1)/2)*dx,1.17,cz+(i-(n-1)/2)*dz);s.userData.ring=ring;s.userData.white=white;sc.add(s);stones.push(s)}}
+ row(2,0,-3.4,1.1,0,false,1);row(7,0,-6,1.1,0,true,2);
+ row(1,0,3.4,1.1,0,true,1);row(6,0,6,1.1,0,false,2);
+ row(3,-3.6,0,0,1.1,true,1);row(8,-6.6,0,0,1.05,false,2);
+ row(4,3.6,0,0,1.1,false,1);row(9,6.6,0,0,.95,true,2);
+ [[0,0],[-1,0],[1,0],[0,-1],[0,1]].forEach(([x,z])=>{const s=new THREE.Mesh(new THREE.CylinderGeometry(.42,.42,.22,20),wM());s.position.set(x,1.17,z);s.userData.ring=0;s.userData.white=true;sc.add(s);stones.push(s)});
+ row(5,0,-2.1,.9,0,false,.5);row(5,0,2.1,.9,0,false,.5);
+ // 五德柱
+ function tex(t,sub,col){const c=document.createElement('canvas');c.width=256;c.height=320;const g=c.getContext('2d');g.fillStyle='#fffaf0';g.fillRect(0,0,256,320);g.strokeStyle=col;g.lineWidth=14;g.strokeRect(7,7,242,306);
+  g.fillStyle=col;g.textAlign='center';g.font='bold 150px "LXGW WenKai TC","Kaiti TC",serif';g.fillText(t,128,175);g.font='bold 40px "Noto Sans TC",sans-serif';g.fillStyle='#4a3a2a';g.fillText(sub,128,270);return new THREE.CanvasTexture(c)}
+ const DIRS=[['智','北・水・一六',0,1,'#2f6f9a'],['禮','南・火・二七',0,-1,'#c3311d'],['仁','東・木・三八',-1,0,'#3d8a4f'],['義','西・金・四九',1,0,'#8a7a5a'],['信','中・土・五十',0,0,'#b8862b']];
+ const pillars=[];
+ DIRS.forEach(([t,s,dx,dz,col])=>{const g=new THREE.Group();const R=dx||dz?11.2:0;g.position.set(dx*R,0,dz*R);
+  if(dx||dz){const p=new THREE.Mesh(new THREE.BoxGeometry(1.2,4.4,1.2),M(new THREE.Color(col)));p.position.y=2.2;p.scale.set(.8,.55,.8);g.add(p);
+   const sgn=new THREE.Sprite(new THREE.SpriteMaterial({map:tex(t,s,col)}));sgn.scale.set(2.1,2.6,1);sgn.position.y=5.4;g.add(sgn)}
+  else{const lamp=new THREE.Mesh(new THREE.SphereGeometry(.7,24,16),new THREE.MeshBasicMaterial({color:0xffe29a,transparent:true,opacity:.25}));lamp.position.y=3.6;g.add(lamp);g.userData.lamp=lamp;
+   const sgn=new THREE.Sprite(new THREE.SpriteMaterial({map:tex(t,s,col),transparent:true,opacity:0}));sgn.scale.set(2.2,2.75,1);sgn.position.y=6.4;g.add(sgn);g.userData.sgn=sgn}
+  sc.add(g);pillars.push(g)});
+ const center=pillars[4];const cl=new THREE.PointLight(0xffd36b,0,26);cl.position.set(0,3.6,0);sc.add(cl);
+ // 三天：象（地）、氣（霧環）、理（光環）
+ const qiRing=new THREE.Mesh(new THREE.TorusGeometry(18,.6,10,80),new THREE.MeshBasicMaterial({color:0x9fc3e0,transparent:true,opacity:0}));qiRing.rotation.x=Math.PI/2;qiRing.position.y=12;sc.add(qiRing);
+ const liRing=new THREE.Mesh(new THREE.TorusGeometry(10,.25,10,80),new THREE.MeshBasicMaterial({color:0xfff3c4,transparent:true,opacity:0}));liRing.rotation.x=Math.PI/2;liRing.position.y=24;sc.add(liRing);
+ function label(t,y){const c=document.createElement('canvas');c.width=512;c.height=128;const g=c.getContext('2d');g.fillStyle='#fff6dc';g.font='bold 46px "LXGW WenKai TC","Kaiti TC",serif';g.textAlign='center';g.fillText(t,256,82);
+  const s=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),transparent:true,opacity:0}));s.scale.set(10,2.5,1);s.position.set(0,y,0);sc.add(s);return s}
+ const L3=[label('象天・質性・血肉之心',9.5),label('氣天・氣性・人心',14),label('理天・理性・道心',26)];
+ // 兼山（艮）
+ const hills=new THREE.Group();hills.position.set(0,0,-42);sc.add(hills);
+ [[-7,16,13],[6,13,11],[0,11,15]].forEach(([x,h,rr],i)=>{const m=new THREE.Mesh(new THREE.ConeGeometry(rr,h,7),M(i==2?0x6f9468:0x8fae86));m.position.set(x,h/2,i==2?6:0);hills.add(m)});
+ const gen=(()=>{const c=document.createElement('canvas');c.width=512;c.height=256;const g=c.getContext('2d');g.fillStyle='#fff6dc';g.textAlign='center';g.font='bold 150px "LXGW WenKai TC","Kaiti TC",serif';g.fillText('艮',150,190);g.fillText('良',380,190);g.strokeStyle='#fff6dc';g.lineWidth=10;g.beginPath();g.moveTo(235,130);g.lineTo(295,130);g.stroke();g.beginPath();g.moveTo(295,108);g.lineTo(320,130);g.lineTo(295,152);g.closePath();g.fill();
+  const s=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),transparent:true,opacity:0}));s.scale.set(12,6,1);s.position.set(0,22,-38);sc.add(s);return s})();
+ // 橋（親民）
+ const bridge=new THREE.Group();bridge.position.set(0,0,22);sc.add(bridge);
+ const river=new THREE.Mesh(new THREE.PlaneGeometry(90,5),M(0x5f9fbf,{roughness:.2}));river.rotation.x=-Math.PI/2;river.position.y=.03;bridge.add(river);
+ const arc=new THREE.Mesh(new THREE.TorusGeometry(4,.35,8,24,Math.PI),M(0x9b6a3a));arc.rotation.y=Math.PI/2;bridge.add(arc);
+ // 相機
+ let yaw=0,pitch=.62,dist=38,target=new THREE.Vector3(0,3,0);let want={yaw:0,pitch:.62,dist:38,tx:0,ty:3,tz:0};let drag=null;
+ box.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;drag={x:e.clientX,y:e.clientY,yaw:want.yaw,pitch:want.pitch};box.setPointerCapture(e.pointerId)});
+ box.addEventListener('pointermove',e=>{if(!drag)return;want.yaw=drag.yaw-(e.clientX-drag.x)*.005;want.pitch=Math.max(.02,Math.min(1.3,drag.pitch+(e.clientY-drag.y)*.004))});
+ box.addEventListener('pointerup',()=>drag=null);
+ box.addEventListener('wheel',e=>{e.preventDefault();want.dist=Math.max(10,Math.min(80,want.dist*(1+Math.sign(e.deltaY)*.08)))},{passive:false});
+ let lit=0,litW=0,spread=0,spreadW=0,three=0,threeW=0,genA=0,genW=0;
+ setStep3d=n=>{litW=n>=2?1:0;spreadW=n>=3?1:0;threeW=n===1?1:0;genW=n===4?1:0;
+  const V=[{yaw:0,pitch:.62,dist:38,tx:0,ty:3,tz:0},{yaw:.5,pitch:.22,dist:52,tx:0,ty:13,tz:0},{yaw:.15,pitch:1.05,dist:24,tx:0,ty:1,tz:0},{yaw:-.3,pitch:.8,dist:34,tx:0,ty:1,tz:2},{yaw:0,pitch:.3,dist:30,tx:0,ty:12,tz:-40}][n];Object.assign(want,V)};
+ function resize(){const w=box.clientWidth,h=box.clientHeight;r.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix()}new ResizeObserver(resize).observe(box);resize();
+ const clk=new THREE.Clock();let t=0;
+ (function loop(){requestAnimationFrame(loop);const dt=Math.min(clk.getDelta(),.05);t+=dt;const e=reduce?1:Math.min(1,dt*2.2),k=reduce?1:Math.min(1,dt*1.5);
+  lit+=(litW-lit)*k;spread+=(spreadW-spread)*Math.min(1,dt*(reduce?60:.8));three+=(threeW-three)*k;genA+=(genW-genA)*k;
+  stones.forEach(s=>{const ring=s.userData.ring;const on=ring===0?lit:Math.max(0,Math.min(1,spread*3-ring*.9));s.material.emissiveIntensity=on*(s.userData.white?.9:.45)});
+  center.userData.lamp.material.opacity=.25+lit*.65;center.userData.lamp.scale.setScalar(1+lit*.4+(reduce?0:Math.sin(t*2)*.04*lit));center.userData.sgn.material.opacity=lit;cl.intensity=lit*2.4+spread*1.2;
+  qiRing.material.opacity=three*.45;liRing.material.opacity=three*.9;L3.forEach(s=>s.material.opacity=three);gen.material.opacity=genA;
+  if(!reduce){qiRing.rotation.z+=dt*.1;liRing.rotation.z-=dt*.15}
+  if(!drag&&!reduce&&step===0)want.yaw=Math.sin(t*.15)*.4;
+  yaw+=(want.yaw-yaw)*e;pitch+=(want.pitch-pitch)*e;dist+=(want.dist-dist)*e;target.x+=(want.tx-target.x)*e;target.y+=(want.ty-target.y)*e;target.z+=(want.tz-target.z)*e;
+  cam.position.set(target.x+Math.sin(yaw)*Math.cos(pitch)*dist,target.y+Math.sin(pitch)*dist,target.z+Math.cos(yaw)*Math.cos(pitch)*dist);cam.lookAt(target);
+  r.render(sc,cam)})();
+})();
+</script>
+</body>
+</html>

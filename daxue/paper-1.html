@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>紙藝小世界・大學第一課</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fffdf8;--ink:#2a1c12;--soft:#6b5444;--card:#fff;--line:#e7d9c3;--seal:#c3311d}
+:root[data-skin=ink]{--bg:#15171a;--ink:#efe9dd;--soft:#b5ad9f;--card:#1d2024;--line:#33393f;--seal:#e0452f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+body.big{font-size:21px}
+h1,h2,h3,.kai{font-family:"LXGW WenKai TC","Kaiti TC","DFKai-SB",serif;font-weight:700}
+h1{font-size:clamp(28px,4.6vw,42px);line-height:1.2;margin:.2em 0}
+h3{font-size:1.3em;margin:0 0 .4em}
+a{color:inherit}
+button,.btn{font:inherit;cursor:pointer;border-radius:10px;min-height:44px;padding:6px 14px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+button[aria-pressed=true],.pri{background:var(--seal);border-color:var(--seal);color:#fff}
+button:focus-visible,a:focus-visible{outline:3px solid var(--seal);outline-offset:2px}
+.wrap{max-width:1120px;margin:0 auto;padding:18px max(4vw,14px) 60px}
+.sub,.note{color:var(--soft);font-size:.88em}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 18px}
+.grid2{display:grid;grid-template-columns:1.15fr 1fr;gap:22px;align-items:start}
+@media(max-width:820px){.grid2{grid-template-columns:1fr}}
+.paper{position:relative;aspect-ratio:600/440;border-radius:16px;overflow:hidden;perspective:900px;background:linear-gradient(#dfe9f2,#f6ecd6)}
+:root[data-skin=ink] .paper{background:linear-gradient(#24302f,#1a2222)}
+.stage3{position:absolute;inset:0;transform-style:preserve-3d;transform-origin:50% 100%;transform:rotateX(88deg);transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.paper.open .stage3{transform:rotateX(0)}
+.ly{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 5px 3px #0003);transition:transform .3s}
+.hot{position:absolute;transform:translate(-50%,-50%);width:48px;height:48px;min-height:0;padding:0;border-radius:50%;justify-content:center;background:#fff;border:2px solid var(--seal);color:var(--seal);font:700 18px "LXGW WenKai TC",serif;box-shadow:0 0 0 0 #c3311d88;animation:pulse 2.4s infinite;z-index:3}
+.hot.seen{background:var(--seal);color:#fff;animation:none}
+@keyframes pulse{70%{box-shadow:0 0 0 12px #c3311d00}100%{box-shadow:0 0 0 0 #c3311d00}}
+@media(prefers-reduced-motion:reduce){.hot{animation:none}.stage3{transition:none}}
+.box{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:16px 18px}
+.pcard{min-height:240px}
+blockquote{font-family:"LXGW WenKai TC",serif;font-size:1.25em;margin:.4em 0;padding:.3em .8em;border-inline-start:4px solid var(--seal);background:color-mix(in srgb,var(--seal) 6%,transparent)}
+.stamps{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px}
+.stamp{width:60px;height:60px;border-radius:8px;display:grid;place-items:center;font:700 13px/1.15 "LXGW WenKai TC",serif;text-align:center;border:2px dashed var(--line);color:var(--soft);transition:transform .3s}
+.stamp.on{border:2px solid var(--seal);color:var(--seal);transform:rotate(-6deg)}
+table{border-collapse:collapse;width:100%;font-size:.92em}
+td,th{border-bottom:1px solid var(--line);padding:6px 4px;text-align:start;vertical-align:top}
+sup.fn{font-size:.62em;color:#9a8a7a}
+.quiz button{display:flex;width:100%;margin:6px 0;text-align:start}
+.quiz button.ok{border-color:#3d8a4f;background:#e6f4ea;color:#1d4d2a}
+.quiz button.no{border-color:#b9a99a;opacity:.7}
+details.yd{margin-top:28px;color:var(--soft);font-size:.86em;border-top:1px solid var(--line);padding-top:10px}
+details.yd summary{cursor:pointer}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--seal);color:#fff;padding:10px 18px;border-radius:999px;opacity:0;transition:opacity .3s;pointer-events:none}
+.toast.show{opacity:1}
+</style>
+</head>
+<body>
+<a class="backlink" href="../index.html#world" style="position:fixed;top:10px;right:12px;z-index:50;background:#fffaf0;border:1.5px solid #e7d9c3;border-radius:999px;padding:6px 14px;font:14px 'Noto Sans TC',sans-serif;color:#2a1c12;text-decoration:none">← 明煌書院</a>
+<div class="wrap">
+<div class="sub" id="crumb"></div>
+<h1 id="ttl"></h1>
+<div class="sub" id="lead"></div>
+<div class="bar">
+<button id="bLang">EN</button><button id="bBig" aria-pressed="false"></button><button id="bInk" aria-pressed="false"></button>
+<a class="btn" id="bTxt" href="text.html"></a>
+</div>
+
+<div class="grid2">
+<div>
+<div class="paper" id="paper"><div class="stage3">
+<!-- 天：日、星 -->
+<svg class="ly" data-d="3" viewBox="0 0 600 440" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<circle cx="110" cy="80" r="34" fill="#ffd36b" opacity=".95"/>
+<g fill="#fff8d8"><circle cx="230" cy="50" r="3"/><circle cx="300" cy="80" r="2.5"/><circle cx="360" cy="40" r="3"/><circle cx="420" cy="70" r="2"/><circle cx="520" cy="45" r="3"/><circle cx="560" cy="95" r="2"/></g>
+<path d="M0 250 Q150 215 300 240 T600 230 V440 H0Z" fill="#c9d9c0"/>
+</svg>
+<!-- 兼山（艮） -->
+<svg class="ly" data-d="6" viewBox="0 0 600 440" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<path d="M360 260 L440 140 L500 210 L540 160 L620 260Z" fill="#8fae86"/>
+<path d="M330 270 L410 175 L470 235 L520 190 L600 270Z" fill="#6f9468"/>
+<path d="M432 152 l8 -12 l8 12z M532 170 l8 -10 l8 10z" fill="#fff"/>
+</svg>
+<!-- 河與河圖 -->
+<svg class="ly" data-d="9" viewBox="0 0 600 440" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<path d="M0 330 Q120 290 250 315 T600 300 V345 Q470 330 300 352 T0 372Z" fill="#9cc3d6"/>
+<g transform="translate(150 250) scale(1.25)">
+<rect x="-46" y="-40" width="92" height="80" rx="6" fill="#fffaf0" stroke="#8a6a48" stroke-width="2"/>
+<circle cx="-3.0" cy="-17.0" r="2.3" fill="#2a1c12" stroke="#2a1c12" stroke-width=".9"/><circle cx="3.0" cy="-17.0" r="2.3" fill="#2a1c12" stroke="#2a1c12" stroke-width=".9"/><circle cx="-18.0" cy="-30.0" r="2.3" fill="#fff" stroke="#2a1c12" stroke-width=".9"/><circle cx="-12.0" cy="-30.0" r="2.3" fill="#fff" stroke="#2a1c12" stroke-width=".9"/><circle cx="-6.0" cy="-30.0" r="2.3" fill="#fff" stroke="#2a1c12" stroke-width=".9"/><circle cx="0.0" cy="-30.0" r="2.3" fill="#fff" stroke="#2a1c12" stroke-width=".9"/><circle cx="6.0" cy="-30.0" r="2.3" fill="#fff" stroke="#2a1c12" stroke-width=".9"/><circle cx="12.0" cy="-30.0" r="2.3" fill="#fff" stroke="#2a1c12" stroke-width=".9"/><circle cx="18.0" cy="-30.0" r="2.3" fill="#fff" stroke="#2a1c12" stroke-width=".9"/><circle cx="0.0" cy="17.0" r="2.3" fill="#fff" stroke="#2a1c12" stroke-width=".9"/><circle cx="-15.0" cy="30.0" r="2.3" fill="#2a1c12" stroke="#2a1c12" stroke-width=".9"/><circle cx="-9.0" cy="30.0" r="2.3" fill="#2a1c12" stroke="#2a1c12" stroke-width=".9"/><circle cx="-3.0" cy="30.0" r="2.3" fill="#2a1c12" stroke="#2a1c12" stroke-width=".9"/><circle cx="3.0" cy="30.0" r="2.3" fill="#2a1c12" stroke="#2a1c12" stroke-width=".9"/><circle cx="9.0" cy="30.0" r="2.3" fill="#2a1c12" stroke="#2a1c12" stroke-width=".9"/><circle cx="15.0" cy="30.0" r="2.3" fill="#2a1c12" stroke="#2a1c12" stroke-width=".9"/><circle cx="-20.0" cy="-6.0" r="2.3" fill="#fff" stroke="#2a1c12" stroke-width=".9"/><circle cx="-20.0" cy="0.0" r="2.3" fill="#fff" stroke="#2a1c12" stroke-width=".9"/><circle cx="-20.0" cy="6.0" r="2.3" fill="#fff" stroke="#2a1c12" stroke-width=".9"/><circle cx="-36.0" cy="-19.6" r="2.3" fill="#2a1c12" stroke="#2a1c12" stroke-width=".9"/><circle cx="-36.0" cy="-14.0" r="2.3" fill="#2a1c12" stroke="#2a1c12" stroke-width=".9"/><circle cx="-36.0" cy="-8.4" r="2.3" fill="#2a1c12" stroke="#2a1c12" stroke-width=".9"/><circle cx="-36.0" cy="-2.8" r="2.3" fill="#2a1c12" stroke="#2a1c12" stroke-width=".9"/><circle cx="-36.0" cy="2.8" r="2.3" fill="#2a1c12" stroke="#2a1c12" stroke-width=".9"/><circle cx="-36.0" cy="8.4" r="2.3" fill="#2a1c12" stroke="#2a1c12" stroke-width=".9"/><circle cx="-36.0" cy="14.0" r="2.3" fill="#2a1c12" stroke="#2a1c12" stroke-width=".9"/><circle cx="-36.0" cy="19.6" r="2.3" fill="#2a1c12" stroke="#2a1c12" stroke-width=".9"/><circle cx="20.0" cy="-9.0" r="2.3" fill="#2a1c12" stroke="#2a1c12" stroke-width=".9"/><circle cx="20.0" cy="-3.0" r="2.3" fill="#2a1c12" stroke="#2a1c12" stroke-width=".9"/><circle cx="20.0" cy="3.0" r="2.3" fill="#2a1c12" stroke="#2a1c12" stroke-width=".9"/><circle cx="20.0" cy="9.0" r="2.3" fill="#2a1c12" stroke="#2a1c12" stroke-width=".9"/><circle cx="36.0" cy="-20.0" r="2.3" fill="#fff" stroke="#2a1c12" stroke-width=".9"/><circle cx="36.0" cy="-15.0" r="2.3" fill="#fff" stroke="#2a1c12" stroke-width=".9"/><circle cx="36.0" cy="-10.0" r="2.3" fill="#fff" stroke="#2a1c12" stroke-width=".9"/><circle cx="36.0" cy="-5.0" r="2.3" fill="#fff" stroke="#2a1c12" stroke-width=".9"/><circle cx="36.0" cy="0.0" r="2.3" fill="#fff" stroke="#2a1c12" stroke-width=".9"/><circle cx="36.0" cy="5.0" r="2.3" fill="#fff" stroke="#2a1c12" stroke-width=".9"/><circle cx="36.0" cy="10.0" r="2.3" fill="#fff" stroke="#2a1c12" stroke-width=".9"/><circle cx="36.0" cy="15.0" r="2.3" fill="#fff" stroke="#2a1c12" stroke-width=".9"/><circle cx="36.0" cy="20.0" r="2.3" fill="#fff" stroke="#2a1c12" stroke-width=".9"/><circle cx="0" cy="0" r="2.3" fill="#fff" stroke="#2a1c12" stroke-width=".9"/><circle cx="-5" cy="0" r="2.3" fill="#fff" stroke="#2a1c12" stroke-width=".9"/><circle cx="5" cy="0" r="2.3" fill="#fff" stroke="#2a1c12" stroke-width=".9"/><circle cx="0" cy="-5" r="2.3" fill="#fff" stroke="#2a1c12" stroke-width=".9"/><circle cx="0" cy="5" r="2.3" fill="#fff" stroke="#2a1c12" stroke-width=".9"/><circle cx="-10.0" cy="-10.5" r="1.9" fill="#2a1c12" stroke="#2a1c12" stroke-width=".9"/><circle cx="-5.0" cy="-10.5" r="1.9" fill="#2a1c12" stroke="#2a1c12" stroke-width=".9"/><circle cx="0.0" cy="-10.5" r="1.9" fill="#2a1c12" stroke="#2a1c12" stroke-width=".9"/><circle cx="5.0" cy="-10.5" r="1.9" fill="#2a1c12" stroke="#2a1c12" stroke-width=".9"/><circle cx="10.0" cy="-10.5" r="1.9" fill="#2a1c12" stroke="#2a1c12" stroke-width=".9"/><circle cx="-10.0" cy="10.5" r="1.9" fill="#2a1c12" stroke="#2a1c12" stroke-width=".9"/><circle cx="-5.0" cy="10.5" r="1.9" fill="#2a1c12" stroke="#2a1c12" stroke-width=".9"/><circle cx="0.0" cy="10.5" r="1.9" fill="#2a1c12" stroke="#2a1c12" stroke-width=".9"/><circle cx="5.0" cy="10.5" r="1.9" fill="#2a1c12" stroke="#2a1c12" stroke-width=".9"/><circle cx="10.0" cy="10.5" r="1.9" fill="#2a1c12" stroke="#2a1c12" stroke-width=".9"/>
+</g>
+<g transform="translate(300 300)"><path d="M-60 0 Q0 -40 60 0" stroke="#8a5a33" stroke-width="7" fill="none"/><path d="M-60 0 Q0 -40 60 0" stroke="#c99a5e" stroke-width="3" fill="none"/><g stroke="#8a5a33" stroke-width="3"><path d="M-40 -12 v14 M-20 -22 v20 M0 -25 v22 M20 -22 v20 M40 -12 v14"/></g></g>
+</svg>
+<!-- 前景：燈與書 -->
+<svg class="ly" data-d="14" viewBox="0 0 600 440" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<path d="M0 385 Q300 350 600 385 V440 H0Z" fill="#f6e3c0"/>
+<g fill="#fffaf0" stroke="#8a6a48" stroke-width="2"><path d="M70 402 L168 386 L168 428 L70 436Z"/><path d="M266 402 L172 386 L172 428 L266 436Z"/></g>
+<rect x="250" y="410" width="12" height="12" fill="#c3311d"/>
+<g transform="translate(500 330)"><circle cx="0" cy="10" r="42" fill="#ffe9a8" opacity=".45"/><path d="M-6 -26 h12 v8 h-12z" fill="#6b3a1e"/><path d="M-20 -18 Q-26 10 -20 34 H20 Q26 10 20 -18Z" fill="#f3c24f" stroke="#8a5a33" stroke-width="2.5"/><path d="M0 -6 q8 10 0 22 q-8 -12 0 -22z" fill="#c3311d"/><path d="M-10 34 h20 v8 h-20z" fill="#6b3a1e"/></g>
+</svg>
+<div id="hots"></div>
+</div></div>
+<p class="note" id="tip"></p>
+</div>
+
+<div>
+<div class="box pcard"><div id="pcard"></div></div>
+<div class="box" style="margin-top:14px">
+<b id="passT"></b><div class="stamps" id="stamps"></div>
+<div id="quizWrap"></div>
+</div>
+</div>
+</div>
+
+<details class="yd" id="yd"></details>
+<p class="note" id="srcLine" style="margin-top:14px"></p>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+let zh=true;const $=s=>document.querySelector(s);const T=(a,b)=>zh?a:b;
+const LS=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}},SS=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const KEY='mh-stamps-daxue1';
+const HOT=[
+ {x:30,y:13,z:'天',e:'Sky',sz:'學天',se:'Heaven'},
+ {x:25,y:35,z:'圖',e:'Chart',sz:'河圖',se:'River Chart'},
+ {x:93,y:62,z:'燈',e:'Lamp',sz:'明德',se:'Virtue'},
+ {x:50,y:55,z:'橋',e:'Bridge',sz:'親民',se:'The people'},
+ {x:76,y:38,z:'山',e:'Hill',sz:'止善',se:'Rest'}];
+const BODY=[
+()=>T(`<h3>大學之道：學大，就是學天</h3><blockquote>大學者，學大也。何謂大？惟天為大。天可學乎？曰可。</blockquote><p>王覺一祖師說，天下最大的就是天；天是人的本性所出自之處，本性人人固有，所以人人都應當學天。伏羲一畫開天、黃帝觀天執天、帝堯「惟天為大，惟堯則之」、孔子「天何言哉？四時行焉，百物生焉」<sup class="fn">1</sup>，都是學天之道。</p><blockquote>學之則大化聖神可從而至，不學則狂妄鬼禽亦可從而至也。</blockquote><p class="note">講述頁 13–17</p>`,
+ `<h3>The great learning is learning Heaven</h3><blockquote>"Great learning" means learning the great. What is great? Only Heaven. Can Heaven be learned? Yes.</blockquote><p>Patriarch Wang Jueyi teaches that Heaven is where our nature comes from, and since everyone has that nature, everyone should learn Heaven, as Fuxi, the Yellow Emperor, Yao and Confucius did.<sup class="fn">1</sup></p><p class="note">Lecture pp. 13–17</p>`),
+()=>T(`<h3>河圖與五德</h3><p>理本無象，天現河圖以象之。講師說明河圖之數與五常德：</p><table><tr><th>一六・北・水</th><td>智</td></tr><tr><th>二七・南・火</th><td>禮</td></tr><tr><th>三八・東・木</th><td>仁</td></tr><tr><th>四九・西・金</th><td>義</td></tr><tr><th>五十・中・土</th><td>信</td></tr></table><p>道場請壇獻香禮的站位次序，也暗合河圖五德：修行人要以仁、義、禮、智、信修身，才能人天共辦。</p><p class="note">講述頁 19–22</p>`,
+ `<h3>The River Chart and the five virtues</h3><p>Principle has no image, so Heaven showed the River Chart:</p><table><tr><th>1 · 6 · north · water</th><td>wisdom</td></tr><tr><th>2 · 7 · south · fire</th><td>propriety</td></tr><tr><th>3 · 8 · east · wood</th><td>humaneness</td></tr><tr><th>4 · 9 · west · metal</th><td>righteousness</td></tr><tr><th>5 · 10 · centre · earth</th><td>trust</td></tr></table><p>The order of positions in the hall's incense rite echoes the chart.</p><p class="note">Lecture pp. 19–22</p>`),
+()=>T(`<h3>在明明德：明德三義</h3><ol><li><b>德之體本明</b>：明德就是從無極而來的天性。</li><li><b>有而不知其有</b>：「拘於氣稟，蔽於物欲」，非學無以知其所在。</li><li><b>知行合一</b>：「知而不行，不足以充明德之體」，要擴充德量，由大而化而聖而神。</li></ol><p>講師提醒：聽了道理，脾氣毛病有沒有修正？物欲有沒有減少？這就是知行要配合。</p><p class="note">講述頁 26–27</p>`,
+ `<h3>Illuminating bright virtue: three meanings</h3><ol><li>Its substance is bright: it is our Heaven-given nature.</li><li>We have it without knowing it, clouded by temperament and desire; learning shows where it is.</li><li>Knowing without doing is not enough; practise to enlarge it.</li></ol><p class="note">Lecture pp. 26–27</p>`),
+()=>T(`<h3>在親民（新民）</h3><blockquote>經文親字讀新者，非親不新。……親與新，一而二，二而一也。</blockquote><p>朱熹依程子讀作「新民」<sup class="fn">2</sup>；王覺一祖師說兩義相成：初學者要親近道場、親近善知識，耳濡目染才能自新。</p><blockquote>有教無道，則天人路迷而難成；有道無教，則師生道絕而無繼。</blockquote><p>自明其明德是「明體」，教人明其明德是「達用」。道親「無間遠近，無分親疏」，超越血緣。</p><p class="note">講述頁 27–34</p>`,
+ `<h3>Caring for / renewing the people</h3><blockquote>Without closeness there is no renewal… closeness and renewal are two, yet one.</blockquote><p>Zhu Xi reads 親 as 新;<sup class="fn">2</sup> Patriarch Wang holds the two together. Draw near to good teachers and you are renewed; then help others.</p><p class="note">Lecture pp. 27–34</p>`),
+()=>T(`<h3>在止於至善</h3><blockquote>至善即至理也，至理即不睹不聞之神，無聲無臭之天，無思無為之性。</blockquote><p>止於象則有壞，止於氣則有盡，惟止於理則不壞無盡。修道不在煉魂制魄，而在人間發揚仁、義、禮、智、信五常德。</p><p>艮卦兩山相重，「艮，止也」；講師說「艮」字上加一點即成「良」，以良心做主。</p><blockquote>止之則狂可作聖，不止則聖可作狂。</blockquote><p class="note">講述頁 36–67</p>`,
+ `<h3>Resting in the highest good</h3><blockquote>The highest good is the highest principle.</blockquote><p>What rests in form decays, what rests in qi runs out; only principle endures. Live out the five virtues. The hexagram Gen (mountain doubled) means "stop"; add a dot to 艮 and it becomes 良, conscience.</p><p class="note">Lecture pp. 36–67</p>`)];
+const QZ=[
+ ['王覺一祖師如何解釋「大學」？',['大學者，學大也；惟天為大，所以是學天','大學就是最高學府','大學是給大人讀的書'],'How does Patriarch Wang explain "Great Learning"?',['Learning the great: learning Heaven','The highest academy','A book for adults']],
+ ['河圖一六在北方，屬水，代表哪一德？',['智','禮','仁'],'North (1 and 6, water) stands for which virtue?',['Wisdom','Propriety','Humaneness']],
+ ['對「親民」與「新民」，王覺一祖師的看法是？',['親與新，一而二，二而一','只能讀作新民','只能讀作親民'],'Patriarch Wang on 親 and 新?',['Two, yet one','Only 新','Only 親']]];
+function shuffle(a){return a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(v=>v[1])}
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200)}
+function render(){
+ document.documentElement.lang=zh?'zh-Hant-TW':'en';
+ $('#crumb').textContent=T('明煌書院・書院世界・紙藝小世界','Minghuang Academy · Worlds · Paper world');
+ $('#ttl').textContent=T('《大學》第一課：三綱領','The Great Learning, lesson 1: the three principles');
+ $('#lead').textContent=T('點畫面上的五個圓點，一頁看完第一課重點；集滿五枚印章，再做三題小測驗。','Tap the five dots to see the lesson; collect five stamps, then try three questions. English: AI translation.');
+ $('#bLang').textContent=zh?'EN':'中文';$('#bBig').textContent=T('大字','Large text');$('#bInk').textContent=T('夜讀','Night');
+ $('#bTxt').textContent=T('讀全文（朱熹章句）','Read the text');
+ $('#tip').textContent=T('移動滑鼠或手指，紙層會有立體感。','Move the pointer to see the paper layers shift.');
+ $('#passT').textContent=T('學習護照','Learning passport');
+ const st=LS(KEY)||{};
+ $('#hots').innerHTML=HOT.map((h,i)=>`<button class="hot ${st[i]?'seen':''}" data-i="${i}" style="left:${h.x}%;top:${h.y}%" aria-label="${T(h.sz,h.se)}">${T(h.z,h.e)}</button>`).join('');
+ $('#stamps').innerHTML=HOT.map((h,i)=>`<span class="stamp ${st[i]?'on':''}">${T(h.sz,h.se)}</span>`).join('');
+ $('#pcard').innerHTML=cur<0?`<p>${T('從「天」開始，點左上角的圓點。','Start with the dot in the sky.')}</p>`:BODY[cur]();
+ document.querySelectorAll('.hot').forEach(b=>b.onclick=()=>open(+b.dataset.i));
+ renderQuiz();
+ $('#yd').innerHTML=`<summary>${T('原典對照','Source notes')}</summary><ol>
+<li>${T('《論語・陽貨》作「予欲無言」，子貢問後，孔子答「天何言哉？四時行焉，百物生焉，天何言哉？」','Analects 17: "I would rather not speak… Does Heaven speak? The four seasons run, the hundred things are born."')}</li>
+<li>${T('朱熹《大學章句》引程子：「親，當作新。」王陽明《傳習錄》卷上主張依古本作「親民」。學界兩說並存。','Zhu Xi follows Cheng Yi in reading 親 as 新; Wang Yangming kept 親. Both readings stand.')}</li></ol>`;
+ $('#srcLine').textContent=T('資料來源：鍾權鈞講述、孟穎整編：《王覺一祖師〈大學解〉講述》（靝巨書局，校對稿），頁 13–67；原文依朱熹《大學章句》。','Source: Chung Chuan-chun (lecturer), ed. Meng Ying, Lectures on Patriarch Wang Jueyi\'s Commentary on the Great Learning (proof copy), pp. 13–67. English: AI translation.');
+}
+let cur=-1;
+function open(i){cur=i;$('#pcard').innerHTML=BODY[i]();const st=LS(KEY)||{};st[i]=1;SS(KEY,st);
+ document.querySelectorAll('.hot')[i].classList.add('seen');document.querySelectorAll('.stamp')[i].classList.add('on');
+ if(Object.keys(st).length===5&&!st.done){st.done=1;SS(KEY,st);toast(T('五枚印章集滿了！試試下面的小測驗。','All five stamps! Try the quiz below.'));renderQuiz()}}
+let qi=0,score=0;
+function renderQuiz(){const st=LS(KEY)||{};const w=$('#quizWrap');
+ if(Object.keys(st).filter(k=>k!=='done').length<5){w.innerHTML=`<p class="note">${T('集滿五枚印章後，開放小測驗。','The quiz opens after five stamps.')}</p>`;return}
+ if(qi>=QZ.length){w.innerHTML=`<p><b>${T(`答對 ${score} / ${QZ.length} 題。`,`${score} of ${QZ.length} correct.`)}</b> ${T('想再挑戰，請到學伴說「考我」。','Ask the study companion for more.')}</p><button id="again">${T('再做一次','Again')}</button>`;$('#again').onclick=()=>{qi=0;score=0;renderQuiz()};return}
+ const q=QZ[qi];const opts=shuffle([0,1,2]);
+ w.innerHTML=`<div class="quiz"><b>${T('小測驗','Quiz')} ${qi+1}/${QZ.length}：${T(q[0],q[2])}</b>${opts.map(k=>`<button data-k="${k}">${T(q[1][k],q[3][k])}</button>`).join('')}</div>`;
+ w.querySelectorAll('button').forEach(b=>b.onclick=()=>{const ok=b.dataset.k==='0';if(ok)score++;
+  w.querySelectorAll('button').forEach(x=>{x.disabled=true;x.classList.add(x.dataset.k==='0'?'ok':'no')});
+  const n=document.createElement('button');n.className='pri';n.textContent=T(ok?'答對了！下一題':'再想想，答案已標出。下一題',ok?'Correct! Next':'The answer is marked. Next');n.onclick=()=>{qi++;renderQuiz()};w.appendChild(n)})}
+const p=$('#paper');requestAnimationFrame(()=>setTimeout(()=>p.classList.add('open'),80));
+const lys=[...p.querySelectorAll('.ly')];const mv=(x,y)=>lys.forEach(l=>{const d=+l.dataset.d;l.style.transform=`translate(${x*d}px,${y*d}px)`});
+p.onpointermove=e=>{const b=p.getBoundingClientRect();mv((e.clientX-b.left)/b.width-.5,(e.clientY-b.top)/b.height-.5)};p.onpointerleave=()=>mv(0,0);
+$('#bLang').onclick=()=>{zh=!zh;render()};
+$('#bBig').onclick=()=>{const on=document.body.classList.toggle('big');$('#bBig').setAttribute('aria-pressed',on)};
+$('#bInk').onclick=()=>{const r=document.documentElement,on=r.dataset.skin!=='ink';if(on)r.dataset.skin='ink';else delete r.dataset.skin;$('#bInk').setAttribute('aria-pressed',on)};
+render();
+</script>
+</body>
+</html>

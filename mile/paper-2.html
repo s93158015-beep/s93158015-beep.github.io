@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>紙藝小世界・彌勒救苦真經第二課</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fffdf8;--ink:#2a1c12;--soft:#6b5444;--card:#fff;--line:#e7d9c3;--seal:#c3311d}
+:root[data-skin=ink]{--bg:#15171a;--ink:#efe9dd;--soft:#b5ad9f;--card:#1d2024;--line:#33393f;--seal:#e0452f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+body.big{font-size:21px}
+h1,h2,h3,.kai{font-family:"LXGW WenKai TC","Kaiti TC","DFKai-SB",serif;font-weight:700}
+h1{font-size:clamp(28px,4.6vw,42px);line-height:1.2;margin:.2em 0}
+h3{font-size:1.3em;margin:0 0 .4em}
+a{color:inherit}
+button,.btn{font:inherit;cursor:pointer;border-radius:10px;min-height:44px;padding:6px 14px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+button[aria-pressed=true],.pri{background:var(--seal);border-color:var(--seal);color:#fff}
+button:focus-visible,a:focus-visible{outline:3px solid var(--seal);outline-offset:2px}
+.wrap{max-width:1120px;margin:0 auto;padding:18px max(4vw,14px) 60px}
+.sub,.note{color:var(--soft);font-size:.88em}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 18px}
+.grid2{display:grid;grid-template-columns:1.15fr 1fr;gap:22px;align-items:start}
+@media(max-width:820px){.grid2{grid-template-columns:1fr}}
+.paper{position:relative;aspect-ratio:600/440;border-radius:16px;overflow:hidden;perspective:900px;background:linear-gradient(#fbe9c8,#f3d3a0)}
+:root[data-skin=ink] .paper{background:linear-gradient(#24302f,#1a2222)}
+.stage3{position:absolute;inset:0;transform-style:preserve-3d;transform-origin:50% 100%;transform:rotateX(88deg);transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.paper.open .stage3{transform:rotateX(0)}
+.ly{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 5px 3px #0003);transition:transform .3s}
+.hot{position:absolute;transform:translate(-50%,-50%);width:48px;height:48px;min-height:0;padding:0;border-radius:50%;justify-content:center;background:#fff;border:2px solid var(--seal);color:var(--seal);font:700 18px "LXGW WenKai TC",serif;box-shadow:0 0 0 0 #c3311d88;animation:pulse 2.4s infinite;z-index:3}
+.hot.seen{background:var(--seal);color:#fff;animation:none}
+@keyframes pulse{70%{box-shadow:0 0 0 12px #c3311d00}100%{box-shadow:0 0 0 0 #c3311d00}}
+@media(prefers-reduced-motion:reduce){.hot{animation:none}.stage3{transition:none}}
+.box{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:16px 18px}
+.pcard{min-height:240px}
+blockquote{font-family:"LXGW WenKai TC",serif;font-size:1.25em;margin:.4em 0;padding:.3em .8em;border-inline-start:4px solid var(--seal);background:color-mix(in srgb,var(--seal) 6%,transparent)}
+.stamps{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px}
+.stamp{width:60px;height:60px;border-radius:8px;display:grid;place-items:center;font:700 13px/1.15 "LXGW WenKai TC",serif;text-align:center;border:2px dashed var(--line);color:var(--soft);transition:transform .3s}
+.stamp.on{border:2px solid var(--seal);color:var(--seal);transform:rotate(-6deg)}
+table{border-collapse:collapse;width:100%;font-size:.92em}
+td,th{border-bottom:1px solid var(--line);padding:6px 4px;text-align:start;vertical-align:top}
+sup.fn{font-size:.62em;color:#9a8a7a}
+.quiz button{display:flex;width:100%;margin:6px 0;text-align:start}
+.quiz button.ok{border-color:#3d8a4f;background:#e6f4ea;color:#1d4d2a}
+.quiz button.no{border-color:#b9a99a;opacity:.7}
+details.yd{margin-top:28px;color:var(--soft);font-size:.86em;border-top:1px solid var(--line);padding-top:10px}
+details.yd summary{cursor:pointer}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--seal);color:#fff;padding:10px 18px;border-radius:999px;opacity:0;transition:opacity .3s;pointer-events:none}
+.toast.show{opacity:1}
+</style>
+</head>
+<body>
+<a class="backlink" href="../index.html#world" style="position:fixed;top:10px;right:12px;z-index:50;background:#fffaf0;border:1.5px solid #e7d9c3;border-radius:999px;padding:6px 14px;font:14px 'Noto Sans TC',sans-serif;color:#2a1c12;text-decoration:none">← 明煌書院</a>
+<div class="wrap">
+<div class="sub" id="crumb"></div>
+<div id="aiNote" hidden style="background:#fff4d6;border:1px solid #e7c97a;border-radius:10px;padding:6px 12px;font-size:.88em;margin:6px 0">This page was translated with AI assistance and is under review.</div>
+<h1 id="ttl"></h1>
+<div class="sub" id="lead"></div>
+<div class="bar">
+<button id="bLang">EN</button><button id="bBig" aria-pressed="false"></button><button id="bInk" aria-pressed="false"></button>
+<a class="btn pri" id="bVid" target="_blank" rel="noopener" href="https://youtu.be/Tn3Zp27NiWo"></a>
+</div>
+
+<div class="grid2">
+<div>
+<div class="paper" id="paper"><div class="stage3">
+<!-- 天空與玉線 -->
+<svg class="ly" data-d="3" viewBox="0 0 600 440" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<circle cx="300" cy="40" r="70" fill="#fff6dc" opacity=".85"/>
+<g fill="#fff" opacity=".85"><ellipse cx="120" cy="70" rx="46" ry="14"/><ellipse cx="150" cy="60" rx="30" ry="12"/><ellipse cx="480" cy="82" rx="50" ry="14"/><ellipse cx="455" cy="72" rx="28" ry="11"/></g>
+<g fill="#f6c0ca" opacity=".9"><circle cx="230" cy="70" r="4"/><circle cx="372" cy="58" r="3.5"/><circle cx="260" cy="110" r="3"/><circle cx="345" cy="118" r="4"/><circle cx="200" cy="130" r="3"/><circle cx="410" cy="128" r="3"/></g>
+<path d="M300 0 V255" stroke="#7fc8a9" stroke-width="3" stroke-dasharray="2 5" opacity=".95"/>
+<path d="M0 250 L110 190 L210 240 L300 180 L400 236 L500 196 L600 250 V440 H0Z" fill="#e3b77a"/>
+</svg>
+<!-- 九蓮池與寶塔 -->
+<svg class="ly" data-d="7" viewBox="0 0 600 440" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<g transform="translate(470 120)"><rect x="-34" y="150" width="68" height="20" fill="#b08b4f"/><rect x="-28" y="100" width="56" height="50" fill="#f4e3c5" stroke="#8a5a33" stroke-width="2"/><path d="M-44 104 L0 78 L44 104Z" fill="#9b3b22"/><rect x="-22" y="58" width="44" height="22" fill="#f4e3c5" stroke="#8a5a33" stroke-width="2"/><path d="M-36 62 L0 40 L36 62Z" fill="#9b3b22"/><rect x="-16" y="24" width="32" height="18" fill="#f4e3c5" stroke="#8a5a33" stroke-width="2"/><path d="M-28 28 L0 8 L28 28Z" fill="#9b3b22"/><path d="M0 8 V-14" stroke="#b08b4f" stroke-width="3"/><circle cx="0" cy="-16" r="4" fill="#f0c040"/></g>
+<ellipse cx="150" cy="330" rx="140" ry="34" fill="#9cc3c0"/>
+<g fill="#6f9a6a"><ellipse cx="80" cy="330" rx="22" ry="7"/><ellipse cx="210" cy="338" rx="22" ry="7"/></g>
+<g fill="#f2a7b5"><circle cx="60" cy="318" r="7"/><circle cx="88" cy="312" r="7"/><circle cx="116" cy="320" r="7"/><circle cx="144" cy="310" r="7"/><circle cx="172" cy="321" r="7"/><circle cx="200" cy="312" r="7"/><circle cx="228" cy="322" r="7"/><circle cx="102" cy="338" r="7"/><circle cx="186" cy="340" r="7"/></g>
+</svg>
+<!-- 蓮花台與雙輪 -->
+<svg class="ly" data-d="10" viewBox="0 0 600 440" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<g transform="translate(300 268)"><path d="M0 0 q-14 -22 0 -38 q14 16 0 38z" fill="#f2a7b5"/><path d="M0 0 q-30 -8 -34 -30 q22 4 34 30z" fill="#f6c0ca"/><path d="M0 0 q30 -8 34 -30 q-22 4 -34 30z" fill="#f6c0ca"/><path d="M0 0 q-44 2 -54 -16 q28 -6 54 16z" fill="#f9d3da"/><path d="M0 0 q44 2 54 -16 q-28 -6 -54 16z" fill="#f9d3da"/><circle cx="0" cy="-22" r="7" fill="#ffd36b" opacity=".95"/></g>
+<g transform="translate(335 318)"><rect x="-70" y="-14" width="140" height="18" rx="6" fill="#c79a5b" stroke="#8a5a33" stroke-width="2"/><g fill="#fffaf0" stroke="#6b3a1e" stroke-width="4"><circle cx="-56" cy="12" r="20"/><circle cx="56" cy="12" r="20"/></g><g stroke="#6b3a1e" stroke-width="2"><path d="M-56 -8 v40 M-76 12 h40 M56 -8 v40 M36 12 h40"/></g></g>
+</svg>
+<!-- 前景：混元古冊 -->
+<svg class="ly" data-d="15" viewBox="0 0 600 440" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<path d="M0 385 Q300 350 600 385 V440 H0Z" fill="#f6e3c0"/>
+<g transform="translate(432 352)"><path d="M0 10 L70 0 L70 44 L0 52Z" fill="#7a4a2a" stroke="#4a2a14" stroke-width="2"/><path d="M8 14 L62 6 L62 40 L8 46Z" fill="#fffaf0"/><g stroke="#c9b08a" stroke-width="1.4"><path d="M18 16 v26 M28 14 v27 M38 13 v27 M48 11 v28"/></g><circle cx="35" cy="-8" r="10" fill="#ffd36b" opacity=".6"/></g>
+</svg>
+<div id="hots"></div>
+</div></div>
+<p class="note" id="tip"></p>
+</div>
+
+<div>
+<div class="box pcard"><div id="pcard"></div></div>
+<div class="box" style="margin-top:14px">
+<b id="passT"></b><div class="stamps" id="stamps"></div>
+<div id="quizWrap"></div>
+</div>
+</div>
+</div>
+
+<details class="yd" id="yd"></details>
+<p class="note" id="srcLine" style="margin-top:14px"></p>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+let zh=true;const $=s=>document.querySelector(s);const T=(a,b)=>zh?a:b;
+const LS=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}},SS=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const KEY='mh-stamps-mile2';
+const HOT=[
+ {x:50,y:14,z:'仁',e:'Ren',sz:'仁天',se:'Ren Heaven'},
+ {x:43,y:50,z:'線',e:'Line',sz:'玉線',se:'Jade thread'},
+ {x:76,y:73,z:'輪',e:'Wheels',sz:'雙輪',se:'Two wheels'},
+ {x:91,y:82,z:'冊',e:'Book',sz:'古冊',se:'Ancient book'},
+ {x:88,y:24,z:'塔',e:'Tower',sz:'寶塔',se:'Tower'}];
+const BODY=[
+()=>T(`<h3>仁天中華母・九蓮歸上乘</h3><blockquote>親在仁天中華母，九蓮聖教歸上乘。</blockquote><p>仁天是老母娘所居住的天，仁是中央之意；親就是親近。講師說，本經在民國十五年就已暗示：師尊老大人歸空以後，道場要由師母老大人（中華母）帶領，眾徒兒應繼續跟隨師母修行，道場不能分裂。師母老大人於民國六十四年歸空，被老母娘封為中華聖母，正與本句前後呼應。</p><p>九是數之極、陽數之代表；蓮是出汙泥而不染。九蓮聖教是過去聖人所留清淨法門之總稱；到了白陽期，所有清淨法門通通歸於最究竟之上乘法門——不落於文字、也不落於語言，只能以心印心的真道。</p><p class="note">白話解頁 53–55</p>`,
+ `<h3>Mother of Ren Heaven; the nine lotuses</h3><blockquote>Draw near to the Mother of China in Ren Heaven; the holy teachings of the nine lotuses return to the highest vehicle.</blockquote><p>Ren Heaven is where the Mother dwells; ren means the centre. The lecturer reads the line as foretelling that, after the Master's passing, the Teacher-Mother would lead the community, and that the disciples should stay united behind her. She passed away in 1975 and was honoured as the Holy Mother of China.</p><p>Nine is the fullest yang number; the lotus grows from mud unstained. All the pure teachings of the sages now return to the highest vehicle, transmitted mind to mind rather than by words.</p><p class="note">Commentary pp. 53–55</p>`),
+()=>T(`<h3>天花老母垂玉線</h3><p>老母娘賜下的這條玉線無形無相，從初代祖迦葉尊者到後東方第十八代祖，每一代祖師都在傳承；它緊密與上天相連，牽引原佛子往成佛之路邁進，這一切都要靠天命力量。天下至寶就是此玉線，它就是我們的玄關竅。</p><p>講師以解剖圖說明：第一頸椎形如小蓮花台，其上正是頭部的中心點，站著一尊無形金佛，就是古真人。此處是方寸寶地、六道輪迴之路口，也是原佛子回理天之正門戶；要靠明師一指點，古真人才能現出金身。</p><blockquote>收圓顯化在古東。</blockquote><p>三期收圓之時，大聖人降生在古老東方辦理龍華大會，讓真宗妙法顯揚於萬國九州。</p><p class="note">白話解頁 54–57</p>`,
+ `<h3>The jade thread let down from heaven</h3><p>The Mother's jade thread has no form, yet it links us to heaven. It has been handed down from the first patriarch Mahākāśyapa to the eighteenth patriarch of the later East, and it draws the original Buddha-children home. The lecturer calls it the greatest treasure and identifies it with the mystic portal.</p><p>He compares the first cervical vertebra to a small lotus seat, with a formless golden Buddha, our original true self, standing above it. Only when an enlightened teacher points it out can that self shine.</p><blockquote>The harvest and its manifestation are in the ancient East.</blockquote><p class="note">Commentary pp. 54–57</p>`),
+()=>T(`<h3>南北兩極連宗緒</h3><table><tr><th>頓法（南派）</th><td>當下悟明本性，直超三界，不再被貪、嗔<sup class="fn">1</sup>、癡三毒攻心。</td></tr><tr><th>漸法（北派）</th><td>一步一腳印，老實修行，堅守道念，同樣去除三毒。</td></tr></table><p>就像車子要前進，需要兩個輪子一起帶動：三寶心法是頓法，十條大願是漸法，缺一不可，目標都在超生了死。現今天時緊急，大道讓吾人先得而後修；得道以後仍需了願、誠心抱守、實心懺悔，先學吃素，再立清口願。</p><p>宗緒：上天給我們的先天道業；把修道基礎打好，才能繼承道業之宏偉工作。</p><p class="note">白話解頁 58–59</p>`,
+ `<h3>North and south poles link the lineage</h3><table><tr><th>Sudden (south)</th><td>Awaken to one's nature at once and pass beyond the three realms.</td></tr><tr><th>Gradual (north)</th><td>Step by step, steady practice, removing greed, anger and delusion.<sup class="fn">1</sup></td></tr></table><p>A cart needs both wheels: the Three Treasures are the sudden path and the ten great vows the gradual one; neither can be missing. Today one receives the Way first and cultivates after, keeping vows, repenting sincerely, beginning with a vegetarian diet.</p><p class="note">Commentary pp. 58–59</p>`),
+()=>T(`<h3>混元古冊在中央<sup class="fn">2</sup></h3><p>自開天闢地以來，老母娘就在原佛子第八意識立下金剛不壞的無生法體，就是無形無相的混元古冊；說白了，就是吾人之良心。中央，指吾人之玄關竅。</p><p>從洪元到混元，經過「先天五太」<sup class="fn">3</sup>：</p><table><tr><th>太易</th><td>純理世界，無形無相（理天；佛教稱一真法界）</td></tr><tr><th>太初</th><td>一理化炁，唯有一點真炁（氣天胚胎；無色界天）</td></tr><tr><th>太始</th><td>有形無質，有光的存在（氣天成形；色界天）</td></tr><tr><th>太素</th><td>有形有質，陰陽尚未畫分（物質宇宙胚胎）</td></tr><tr><th>太極</th><td>陰陽畫分，萬物成住壞空（象天；欲界）</td></tr></table><p class="note">白話解頁 60–62</p>`,
+ `<h3>The primordial ancient book at the centre<sup class="fn">2</sup></h3><p>Since the beginning, the Mother has set in each being's eighth consciousness an indestructible, unborn dharma-body: the formless primordial book. Put simply, it is our conscience. "The centre" is the mystic portal.</p><p>From the vast origin to the primordial state there are five stages:<sup class="fn">3</sup></p><table><tr><th>Taiyi</th><td>Pure principle, formless (Heaven of Principle)</td></tr><tr><th>Taichu</th><td>Principle becomes qi</td></tr><tr><th>Taishi</th><td>Form without substance; light appears</td></tr><tr><th>Taisu</th><td>Form and substance; yin and yang not yet divided</td></tr><tr><th>Taiji</th><td>Yin and yang divide; all things arise and decay (Heaven of Form)</td></tr></table><p class="note">Commentary pp. 60–62</p>`),
+()=>T(`<h3>善財童子參彌勒</h3><p>講師以《華嚴經．入法界品》善財童子五十三參為混元古冊的補充教材<sup class="fn">4</sup>。善財先參德雲比丘（親近好學之前輩），再參海雲比丘（學大海包容一切）；各行各業的善知識都是菩薩化身。</p><p>到了彌勒菩薩的寶塔，彌勒菩薩彈指，門即開啟<sup class="fn">5</sup>；塔中無數房間，是菩薩每一世修行的人生——每一世都不吃肉、以慈悲心度化眾生。再一彈指，寶塔不見了：它就是彌勒菩薩第八意識所幻化的混元古冊。這座樓閣名為「毘盧遮那莊嚴藏樓閣」<sup class="fn">6</sup>。</p><p>彌勒菩薩又指引善財參訪普賢菩薩，學十大行願<sup class="fn">7</sup>：禮敬諸佛、稱讚如來、廣修供養、懺悔業障、隨喜功德、請轉法輪、請佛住世、長隨佛學、恒順眾生、普皆迴向。</p><blockquote>從人聽來終覺淺，真透此事要躬行。<sup class="fn">8</sup></blockquote><p>善財從慈悲心出發，最終跟隨觀世音菩薩，也以慈悲心作為圓滿終點。</p><p class="note">白話解頁 62–79</p>`,
+ `<h3>Sudhana visits Maitreya</h3><p>The lecturer uses Sudhana's fifty-three visits in the Avataṃsaka Sūtra as a companion lesson.<sup class="fn">4</sup> Sudhana first meets the monk Meghaśrī, then Sāgaramegha, and learns from teachers in every walk of life.</p><p>At Maitreya's tower, Maitreya snaps his fingers and the door opens.<sup class="fn">5</sup> Each room holds one of Maitreya's past lives, all spent in compassion without eating meat. Another snap, and the tower vanishes: it is the primordial book of Maitreya's own eighth consciousness, the "Vairocana Treasury Tower".<sup class="fn">6</sup></p><p>Maitreya sends him on to Samantabhadra and the ten great vows.<sup class="fn">7</sup></p><blockquote>What we hear from others stays shallow; to understand, we must practise it ourselves.<sup class="fn">8</sup></blockquote><p class="note">Commentary pp. 62–79</p>`)];
+const QZ=[
+ ['講師說「九蓮聖教」的「蓮」代表什麼？',['出汙泥而不染','佛堂的花','九座山'],'What does the lotus in "nine lotuses" stand for?',['Rising from mud unstained','Shrine flowers','Nine mountains']],
+ ['講師比喻頓法與漸法，就像車子的什麼？',['兩個輪子，缺一不可','方向盤與油門','車頭與車尾'],'The sudden and gradual paths are like a cart\'s…',['Two wheels: neither can be missing','Steering and pedal','Front and back']],
+ ['善財童子參訪彌勒菩薩時，寶塔的門怎麼打開？',['彌勒菩薩彈指，門即開啟','善財用力推開','念咒三遍'],'How did the tower door open for Sudhana?',['Maitreya snapped his fingers','Sudhana pushed it','A spell was chanted three times']]];
+function shuffle(a){return a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(v=>v[1])}
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200)}
+function render(){
+ document.documentElement.lang=zh?'zh-Hant-TW':'en';
+ $('#aiNote').hidden=zh;
+ $('#crumb').textContent=T('明煌書院・書院世界・紙藝小世界','Minghuang Academy · Worlds · Paper world');
+ $('#ttl').textContent=T('《佛說彌勒救苦真經》第二課：玉線、古冊與善財參彌勒','Maitreya Sutra, lesson 2: the jade thread, the ancient book, and Sudhana');
+ $('#lead').textContent=T('點畫面上的五個圓點，一頁看完第二課重點（經文第 11–16 句）；集滿五枚印章，再做三題小測驗。','Tap the five dots to see the lesson; collect five stamps, then try three questions. English: AI translation.');
+ $('#bLang').textContent=zh?'EN':'中文';$('#bBig').textContent=T('大字','Large text');$('#bInk').textContent=T('夜讀','Night');
+ $('#bVid').textContent=T('看第二回講解（流通版）','Watch lesson 2');
+ $('#tip').textContent=T('移動滑鼠或手指，紙層會有立體感。','Move the pointer to see the paper layers shift.');
+ $('#passT').textContent=T('學習護照','Learning passport');
+ const st=LS(KEY)||{};
+ $('#hots').innerHTML=HOT.map((h,i)=>`<button class="hot ${st[i]?'seen':''}" data-i="${i}" style="left:${h.x}%;top:${h.y}%" aria-label="${T(h.sz,h.se)}">${T(h.z,h.e)}</button>`).join('');
+ $('#stamps').innerHTML=HOT.map((h,i)=>`<span class="stamp ${st[i]?'on':''}">${T(h.sz,h.se)}</span>`).join('');
+ $('#pcard').innerHTML=cur<0?`<p>${T('從天上的「仁」開始，依序點下來。','Start with the dot in the sky.')}</p>`:BODY[cur]();
+ document.querySelectorAll('.hot').forEach(b=>b.onclick=()=>open(+b.dataset.i));
+ renderQuiz();
+ $('#yd').innerHTML=`<summary>${T('原典對照','Source notes')}</summary><ol>
+<li>${T('佛典多作「貪、瞋、癡」。','Buddhist texts usually write 瞋 for "anger".')}</li>
+<li>${T('經文作「混元古冊」；白話解小標題作「混元古策」，內文兩見。','The sutra reads 古冊; the commentary\'s heading has 古策, and both forms appear in the text.')}</li>
+<li>${T('《列子．天瑞》有太易、太初、太始、太素四階段之說，加太極為「五太」，係後世道教與民間宗教之說；原典逐字核對待補。','Liezi, "Tianrui", lists four stages (taiyi, taichu, taishi, taisu); adding taiji as a fifth is a later Daoist and popular usage. Word-for-word check pending.')}</li>
+<li>${T('唐．實叉難陀譯《華嚴經》卷六十二：善財初入胎時，宅中自然湧出七寶樓閣與寶藏，「以此事故，父母親屬及善相師共呼此兒，名曰：善財」（CBETA, T10, no. 279, p. 332b）。講師所述家貧之情節，經文未見。德雲比丘、海雲比丘之次第與經文相合（p. 334a、334c）。','Avataṃsaka Sūtra (80 fasc.), fasc. 62: Sudhana was named "Good Wealth" because treasures appeared in his home at his conception (CBETA T10 no. 279, 332b). The story of a poor family is not in the sutra. The order Meghaśrī, then Sāgaramegha, matches (334a, 334c).')}</li>
+<li>${T('同經卷七十九：「彌勒菩薩前詣樓閣，彈指出聲，其門即開，命善財入。」（p. 435a）','Fasc. 79: "Maitreya went before the tower and snapped his fingers; the door opened" (435a).')}</li>
+<li>${T('經文作「毘盧遮那莊嚴藏樓閣」（p. 435a）。毘盧遮那為梵語 Vairocana 音譯，通常整體意譯為「光明遍照」或「遍一切處」。','The sutra names the "Vairocana Treasury Tower" (435a). Vairocana is usually rendered as a whole, "shining everywhere".')}</li>
+<li>${T('唐．般若譯四十卷本《華嚴經》卷四十，第八願作「常隨佛學」（CBETA, T10, no. 293, p. 844b）。八十卷本中，彌勒菩薩先指示善財往詣文殊師利，再入普賢行道場（T10, no. 279, p. 439a）。','The 40-fascicle Avataṃsaka, fasc. 40, gives the eighth vow as 常隨佛學 (T10 no. 293, 844b). In the 80-fascicle text Maitreya first sends Sudhana back to Mañjuśrī, then to Samantabhadra (439a).')}</li>
+<li>${T('化用南宋陸游〈冬夜讀書示子聿〉：「紙上得來終覺淺，絕知此事要躬行。」','Adapted from Lu You, "Reading on a Winter Night": "What comes from paper stays shallow; to truly know, you must do it."')}</li></ol>`;
+ $('#srcLine').textContent=T('資料來源：鍾權鈞講述：《〈佛說彌勒救苦真經〉白話解》（臺南：龘巨書局；彰化：宏德佛堂倡印，2022 年），頁 53–79。','Source: Chung Chuan-chun, Commentary on the Maitreya Sutra (Tainan, 2022), pp. 53–79. English: AI translation.');
+}
+let cur=-1;
+function open(i){cur=i;$('#pcard').innerHTML=BODY[i]();const st=LS(KEY)||{};st[i]=1;SS(KEY,st);
+ document.querySelectorAll('.hot')[i].classList.add('seen');document.querySelectorAll('.stamp')[i].classList.add('on');
+ if(Object.keys(st).length===5&&!st.done){st.done=1;SS(KEY,st);toast(T('五枚印章集滿了！試試下面的小測驗。','All five stamps! Try the quiz below.'));renderQuiz()}}
+let qi=0,score=0;
+function renderQuiz(){const st=LS(KEY)||{};const w=$('#quizWrap');
+ if(Object.keys(st).filter(k=>k!=='done').length<5){w.innerHTML=`<p class="note">${T('集滿五枚印章後，開放小測驗。','The quiz opens after five stamps.')}</p>`;return}
+ if(qi>=QZ.length){w.innerHTML=`<p><b>${T(`答對 ${score} / ${QZ.length} 題。`,`${score} of ${QZ.length} correct.`)}</b> ${T('想再挑戰，請到學伴說「考我」。','Ask the study companion for more.')}</p><button id="again">${T('再做一次','Again')}</button>`;$('#again').onclick=()=>{qi=0;score=0;renderQuiz()};return}
+ const q=QZ[qi];const opts=shuffle([0,1,2]);
+ w.innerHTML=`<div class="quiz"><b>${T('小測驗','Quiz')} ${qi+1}/${QZ.length}：${T(q[0],q[2])}</b>${opts.map(k=>`<button data-k="${k}">${T(q[1][k],q[3][k])}</button>`).join('')}</div>`;
+ w.querySelectorAll('button').forEach(b=>b.onclick=()=>{const ok=b.dataset.k==='0';if(ok)score++;
+  w.querySelectorAll('button').forEach(x=>{x.disabled=true;x.classList.add(x.dataset.k==='0'?'ok':'no')});
+  const n=document.createElement('button');n.className='pri';n.textContent=T(ok?'答對了！下一題':'再想想，答案已標出。下一題',ok?'Correct! Next':'The answer is marked. Next');n.onclick=()=>{qi++;renderQuiz()};w.appendChild(n)})}
+const p=$('#paper');requestAnimationFrame(()=>setTimeout(()=>p.classList.add('open'),80));
+const lys=[...p.querySelectorAll('.ly')];const mv=(x,y)=>lys.forEach(l=>{const d=+l.dataset.d;l.style.transform=`translate(${x*d}px,${y*d}px)`});
+p.onpointermove=e=>{const b=p.getBoundingClientRect();mv((e.clientX-b.left)/b.width-.5,(e.clientY-b.top)/b.height-.5)};p.onpointerleave=()=>mv(0,0);
+$('#bLang').onclick=()=>{zh=!zh;render()};
+$('#bBig').onclick=()=>{const on=document.body.classList.toggle('big');$('#bBig').setAttribute('aria-pressed',on)};
+$('#bInk').onclick=()=>{const r=document.documentElement,on=r.dataset.skin!=='ink';if(on)r.dataset.skin='ink';else delete r.dataset.skin;$('#bInk').setAttribute('aria-pressed',on)};
+render();
+</script>
+</body>
+</html>

@@ -39,14 +39,14 @@ main{position:relative;overflow:hidden}
 <div class="app">
 <aside>
   <h1>明煌書院・道場 3D 原型</h1>
-  <p class="sub">依道親手繪平面圖與實地照片重新繪製。只呈現建築外觀與空間配置，不呈現佛堂內部陳設與人物。</p>
+  <p class="sub">依實地樣貌簡化重繪。只呈現建築外觀與對外功能區，不呈現佛堂內部陳設與人物。</p>
   <div class="ctrl">
     <button class="pri" id="tour">導覽一圈</button>
     <button id="roof" aria-pressed="false">揭開屋頂</button>
     <button id="reset">回到正門</button>
   </div>
   <ul class="rooms" id="rooms"></ul>
-  <p class="note" style="margin-top:14px">操作：拖曳旋轉、滾輪或雙指縮放；點選建築或左側清單可看說明。<br>尺寸依手繪圖比例推估，非實測。</p>
+  <p class="note" style="margin-top:14px">操作：拖曳旋轉、滾輪或雙指縮放；點選建築或左側清單可看說明。<br>尺寸為示意，非實測。</p>
 </aside>
 <main>
   <div id="scene" aria-label="道場 3D 場景"></div>
@@ -57,11 +57,11 @@ main{position:relative;overflow:hidden}
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
-// 平面圖座標（依手繪圖量測，像素），換算公尺：/15；x 向右（東）、z 向正門（前）
+// 座標換算：像素 /15 = 公尺；x 向右（東）、z 向正門（前）
 const S=15,CX=495,CZ=450;
 const R=(x1,z1,x2,z2)=>({x:((x1+x2)/2-CX)/S,z:((z1+z2)/2-CZ)/S,w:(x2-x1)/S,d:(z2-z1)/S});
 // 配置依衛星空照（2026-12-09 確認）：x 向東、z 向南（正門方向），單位公尺；
-// 主建築門朝南、正中門廊；佛堂（西半）與大講堂（東半）1:1；依使用者草圖（2026-12-10 更正）：乾道更衣室、坤道更衣室、小教室、會議室、辦公室在佛堂建築內部西側（由北而南），電機室、走道在大餐廳建築西端，廚房在建築西側外；東側平房為禪房；桂花巷在大講堂與禪房之間（2026-12-10 更正）。
+// 主建築門朝南、正中門廊；佛堂（西半）與大講堂（東半）1:1；小教室、會議室、辦公室在佛堂建築西側；廚房在建築西側外；東側平房為禪房；桂花巷在大講堂與禪房之間。
 const ROOMS=[
  {id:'gate',name:'正門・前廣場',color:'#c8694c',fn:'書院世界入口',area:{x:8,z:39,w:66,d:44},h:0,flat:true,
   text:'紅磚廣場與盆景迎接每一位來到的人。網站上，這裡是「今天的你，好嗎？」：先問候，再入門。'},
@@ -79,10 +79,8 @@ const ROOMS=[
   text:'網站上，這裡是「提問箱」：學伴答不了的問題，留在這裡，講師每月挑選回覆。'},
  {id:'office',name:'辦公室',color:'#c98f9c',fn:'會員服務・電子報',area:{x:-16,w:8,z:13.45,d:5.1},h:6.2,inner:true,
   text:'網站上，這裡是「會員服務台」：LINE 登入、學習護照、每月電子報。'},
- {id:'dress1',name:'乾道更衣室',color:'#bdb3a4',fn:'（不開放）',area:{x:-16,w:8,z:-3.4,d:5.2},h:6.2,inner:true,text:'生活空間，網站不設功能。',plain:true},
- {id:'dress2',name:'坤道更衣室',color:'#bdb3a4',fn:'（不開放）',area:{x:-16,w:8,z:0.75,d:3.1},h:6.2,inner:true,text:'生活空間，網站不設功能。',plain:true},
- {id:'corr',name:'走道',color:'#cfc6b8',fn:'通道',area:{x:-16,w:8,z:-7.5,d:3},h:5.4,inner:true,text:'位在大餐廳西端，通往佛堂內更衣室等空間的通道。',plain:true},
- {id:'mech',name:'電機室',color:'#9a948c',fn:'（不開放）',area:{x:-16,w:8,z:-15.5,d:13},h:5.4,inner:true,text:'設備空間，網站不設功能。',plain:true},
+ {id:'inA',name:'內部空間',color:'#bdb3a4',fn:'（不開放）',area:{x:-16,w:8,z:-1.85,d:8.3},h:6.2,inner:true,text:'生活與設備空間，網站不設功能。',plain:true},
+ {id:'inB',name:'內部空間',color:'#a8a198',fn:'（不開放）',area:{x:-16,w:8,z:-14,d:16},h:5.4,inner:true,text:'生活與設備空間，網站不設功能。',plain:true},
  {id:'zen',name:'禪房',color:'#d8b8b0',fn:'（僅標示）',area:{x:31,z:18,w:10,d:60},h:4.2,text:'道場東側的禪房。網站僅標示名稱，不設功能。',plain:true},
  {id:'se',name:'東南側平房',color:'#d8c4bc',fn:'（用途待確認）',area:{x:24,z:56,w:24,d:12},h:4.2,text:'用途待確認。',plain:true},
  {id:'hv',name:'高壓電區',color:'#8a847c',fn:'（不開放）',area:{x:-17.5,z:17.5,w:5,d:3},h:3.0,text:'設備空間，網站不設功能。（位置待確認）',plain:true},

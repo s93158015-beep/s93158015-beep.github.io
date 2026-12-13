@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>紙藝小世界・大學第二課</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fffdf8;--ink:#2a1c12;--soft:#6b5444;--card:#fff;--line:#e7d9c3;--seal:#c3311d}
+:root[data-skin=ink]{--bg:#15171a;--ink:#efe9dd;--soft:#b5ad9f;--card:#1d2024;--line:#33393f;--seal:#e0452f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+body.big{font-size:21px}
+h1,h2,h3,.kai{font-family:"LXGW WenKai TC","Kaiti TC","DFKai-SB",serif;font-weight:700}
+h1{font-size:clamp(28px,4.6vw,42px);line-height:1.2;margin:.2em 0}
+h3{font-size:1.3em;margin:0 0 .4em}
+a{color:inherit}
+button,.btn{font:inherit;cursor:pointer;border-radius:10px;min-height:44px;padding:6px 14px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+button[aria-pressed=true],.pri{background:var(--seal);border-color:var(--seal);color:#fff}
+button:focus-visible,a:focus-visible{outline:3px solid var(--seal);outline-offset:2px}
+.wrap{max-width:1120px;margin:0 auto;padding:18px max(4vw,14px) 60px}
+.sub,.note{color:var(--soft);font-size:.88em}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 18px}
+.grid2{display:grid;grid-template-columns:1.15fr 1fr;gap:22px;align-items:start}
+@media(max-width:820px){.grid2{grid-template-columns:1fr}}
+.paper{position:relative;aspect-ratio:600/440;border-radius:16px;overflow:hidden;perspective:900px;background:linear-gradient(#dfe9f2,#f6ecd6)}
+:root[data-skin=ink] .paper{background:linear-gradient(#24302f,#1a2222)}
+.stage3{position:absolute;inset:0;transform-style:preserve-3d;transform-origin:50% 100%;transform:rotateX(88deg);transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.paper.open .stage3{transform:rotateX(0)}
+.ly{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 5px 3px #0003);transition:transform .3s}
+.hot{position:absolute;transform:translate(-50%,-50%);width:48px;height:48px;min-height:0;padding:0;border-radius:50%;justify-content:center;background:#fff;border:2px solid var(--seal);color:var(--seal);font:700 18px "LXGW WenKai TC",serif;box-shadow:0 0 0 0 #c3311d88;animation:pulse 2.4s infinite;z-index:3}
+.hot.seen{background:var(--seal);color:#fff;animation:none}
+@keyframes pulse{70%{box-shadow:0 0 0 12px #c3311d00}100%{box-shadow:0 0 0 0 #c3311d00}}
+@media(prefers-reduced-motion:reduce){.hot{animation:none}.stage3{transition:none}}
+.box{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:16px 18px}
+.pcard{min-height:240px}
+blockquote{font-family:"LXGW WenKai TC",serif;font-size:1.25em;margin:.4em 0;padding:.3em .8em;border-inline-start:4px solid var(--seal);background:color-mix(in srgb,var(--seal) 6%,transparent)}
+.stamps{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px}
+.stamp{width:60px;height:60px;border-radius:8px;display:grid;place-items:center;font:700 13px/1.15 "LXGW WenKai TC",serif;text-align:center;border:2px dashed var(--line);color:var(--soft);transition:transform .3s}
+.stamp.on{border:2px solid var(--seal);color:var(--seal);transform:rotate(-6deg)}
+table{border-collapse:collapse;width:100%;font-size:.92em}
+td,th{border-bottom:1px solid var(--line);padding:6px 4px;text-align:start;vertical-align:top}
+sup.fn{font-size:.62em;color:#9a8a7a}
+.quiz button{display:flex;width:100%;margin:6px 0;text-align:start}
+.quiz button.ok{border-color:#3d8a4f;background:#e6f4ea;color:#1d4d2a}
+.quiz button.no{border-color:#b9a99a;opacity:.7}
+details.yd{margin-top:28px;color:var(--soft);font-size:.86em;border-top:1px solid var(--line);padding-top:10px}
+details.yd summary{cursor:pointer}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--seal);color:#fff;padding:10px 18px;border-radius:999px;opacity:0;transition:opacity .3s;pointer-events:none}
+.toast.show{opacity:1}
+</style>
+</head>
+<body>
+<a class="backlink" href="../index.html#world" style="position:fixed;top:10px;right:12px;z-index:50;background:#fffaf0;border:1.5px solid #e7d9c3;border-radius:999px;padding:6px 14px;font:14px 'Noto Sans TC',sans-serif;color:#2a1c12;text-decoration:none">← 明煌書院</a>
+<div class="wrap">
+<div class="sub" id="crumb"></div>
+<h1 id="ttl"></h1>
+<div class="sub" id="lead"></div>
+<div class="bar">
+<button id="bLang">EN</button><button id="bBig" aria-pressed="false"></button><button id="bInk" aria-pressed="false"></button>
+<a class="btn" id="bTxt" href="text.html"></a>
+</div>
+
+<div class="grid2">
+<div>
+<div class="paper" id="paper"><div class="stage3">
+<!-- 天與遠山 -->
+<svg class="ly" data-d="3" viewBox="0 0 600 440" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<circle cx="520" cy="70" r="26" fill="#fff4c8" opacity=".95"/>
+<path d="M0 230 L90 150 L160 205 L230 135 L300 210 L380 150 L470 215 L560 160 L600 190 V300 H0Z" fill="#b9cdb2"/>
+</svg>
+<!-- 兩山蜂腰（束氣過峽）與蜂 -->
+<svg class="ly" data-d="6" viewBox="0 0 600 440" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<path d="M300 260 Q360 120 420 200 Q450 235 480 200 Q530 110 600 250 V290 H300Z" fill="#8fae86"/>
+<path d="M432 222 q16 -14 32 0" stroke="#5f8158" stroke-width="3" fill="none"/>
+<g transform="translate(448 186)"><ellipse cx="-7" cy="0" rx="7" ry="5" fill="#f2b632" stroke="#5a3d12" stroke-width="1.5"/><ellipse cx="7" cy="0" rx="7" ry="5" fill="#f2b632" stroke="#5a3d12" stroke-width="1.5"/><rect x="-1.5" y="-2" width="3" height="4" fill="#5a3d12"/><path d="M-12 -5 q-6 -9 4 -9 q5 3 3 8z M12 -5 q6 -9 -4 -9 q-5 3 -3 8z" fill="#fff" opacity=".85"/></g>
+<g stroke="#8a6a48" stroke-width="3" fill="none"><path d="M60 300 L140 255 M140 255 L210 225 M140 255 L180 300"/></g>
+<g transform="translate(205 222)"><ellipse rx="13" ry="9" fill="#fffaf0" stroke="#8a6a48" stroke-width="1.8"/><circle cx="12" cy="-5" r="5" fill="#fffaf0" stroke="#8a6a48" stroke-width="1.8"/><path d="M-8 8 v7 M6 8 v7" stroke="#8a6a48" stroke-width="2"/></g>
+</svg>
+<!-- 止水澄潭與荷 -->
+<svg class="ly" data-d="9" viewBox="0 0 600 440" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<ellipse cx="200" cy="345" rx="175" ry="42" fill="#9cc3d6"/>
+<ellipse cx="200" cy="345" rx="150" ry="30" fill="#b7d6e3"/>
+<circle cx="250" cy="340" r="11" fill="#fff4c8" opacity=".9"/>
+<g transform="translate(120 338)"><ellipse rx="26" ry="9" fill="#5f9a5a"/><path d="M0 0 v-30" stroke="#4d7d49" stroke-width="3"/><path d="M0 -30 q-12 -14 0 -28 q12 14 0 28z" fill="#f2a9b8" stroke="#c76e86" stroke-width="1.5"/></g>
+<g transform="translate(470 300)"><path d="M-40 0 h80" stroke="#6b4a2a" stroke-width="4"/><path d="M0 0 v-46" stroke="#6b4a2a" stroke-width="4"/><path d="M-34 -40 h68" stroke="#6b4a2a" stroke-width="3"/><path d="M-34 -40 l-12 22 h24z M34 -40 l-12 22 h24z" fill="#e8c27a" stroke="#6b4a2a" stroke-width="2"/><circle cx="0" cy="-48" r="4" fill="#c3311d"/></g>
+</svg>
+<!-- 前景：五步石階 -->
+<svg class="ly" data-d="14" viewBox="0 0 600 440" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<path d="M0 392 Q300 360 600 392 V440 H0Z" fill="#f6e3c0"/>
+<g font-family="LXGW WenKai TC,serif" font-size="17" font-weight="700" text-anchor="middle" fill="#6b3a1e">
+<g transform="translate(300 418)"><rect x="-26" y="-16" width="52" height="24" rx="6" fill="#fffaf0" stroke="#8a6a48" stroke-width="2"/><text y="2">止</text></g>
+<g transform="translate(360 402)"><rect x="-26" y="-16" width="52" height="24" rx="6" fill="#fffaf0" stroke="#8a6a48" stroke-width="2"/><text y="2">定</text></g>
+<g transform="translate(420 388)"><rect x="-26" y="-16" width="52" height="24" rx="6" fill="#fffaf0" stroke="#8a6a48" stroke-width="2"/><text y="2">靜</text></g>
+<g transform="translate(480 374)"><rect x="-26" y="-16" width="52" height="24" rx="6" fill="#fffaf0" stroke="#8a6a48" stroke-width="2"/><text y="2">安</text></g>
+<g transform="translate(540 360)"><rect x="-26" y="-16" width="52" height="24" rx="6" fill="#fffaf0" stroke="#8a6a48" stroke-width="2"/><text y="2">慮</text></g>
+<g transform="translate(575 334)"><rect x="-20" y="-16" width="40" height="24" rx="6" fill="#c3311d"/><text y="2" fill="#fff">得</text></g>
+</g>
+</svg>
+<div id="hots"></div>
+</div></div>
+<p class="note" id="tip"></p>
+</div>
+
+<div>
+<div class="box pcard"><div id="pcard"></div></div>
+<div class="box" style="margin-top:14px">
+<b id="passT"></b><div class="stamps" id="stamps"></div>
+<div id="quizWrap"></div>
+</div>
+</div>
+</div>
+
+<details class="yd" id="yd"></details>
+<p class="note" id="srcLine" style="margin-top:14px"></p>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+let zh=true;const $=s=>document.querySelector(s);const T=(a,b)=>zh?a:b;
+const LS=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}},SS=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const KEY='mh-stamps-daxue2';
+const HOT=[
+ {x:14,y:58,z:'路',e:'Path',sz:'知止',se:'Knowing'},
+ {x:44,y:72,z:'潭',e:'Pond',sz:'定靜',se:'Stillness'},
+ {x:66,y:62,z:'秤',e:'Scale',sz:'安',se:'Ease'},
+ {x:40,y:91,z:'階',e:'Steps',sz:'慮得',se:'Attain'},
+ {x:88,y:30,z:'蜂',e:'Bee',sz:'本末',se:'Roots'}];
+const BODY=[
+()=>T(`<h3>知止而後有定</h3><blockquote>天下貿貿，歧路亡羊，莫知所之者……皆不知所止，止非其所之所致也。</blockquote><p>岔路太多，羊就找不回來<sup class="fn">2</sup>。講師說，世間法門太多，修道最怕沒有方向：一種是<b>不知所止</b>，盲修瞎煉；一種是<b>止非其所</b>，方向錯了還四處教人。</p><blockquote>知者，入手也；止者，功夫也；定者，效驗也。</blockquote><p>有志為學，先求真知——知道至善在哪裡；真知而後真行，止於至善而不遷。內心達到心止一境，身心輕安，就是得到效驗。</p><p class="note">講述頁 69–71</p>`,
+ `<h3>Knowing where to rest, then settledness</h3><blockquote>With so many forks in the road, the sheep is lost…</blockquote><p>Too many paths and the sheep is never found.<sup class="fn">2</sup> Two faults: not knowing where to rest, and resting in the wrong place. First seek true knowledge of where the highest good lies; then practise without wavering.</p><blockquote>Knowing is the entry, resting is the work, settledness is the result.</blockquote><p class="note">Lecture pp. 69–71</p>`),
+()=>T(`<h3>定而後能靜</h3><blockquote>靜者，一心之躁妄盡釋，舉世之萬感不搖。</blockquote><p>心屋打掃乾淨，三毒、四相都掃出去，就像佛家說的「一念不生」。「定者身不動，靜者心不動」；止水澄潭，心靜則氣調神和。</p><blockquote>石蘊玉以山輝，淵含珠而川媚。</blockquote><p>內在充實，德望自然外顯<sup class="fn">3</sup>。祖師舉周茂叔（周敦頤）的霽月光風，與顏回簞瓢陋巷而不改其樂<sup class="fn">4</sup>。</p><p class="note">講述頁 71–74</p>`,
+ `<h3>Settledness, then stillness</h3><blockquote>Stillness: every restless thought released, unshaken by all the world's stirrings.</blockquote><p>Sweep the mind's house clean. "Settled, the body does not move; still, the mind does not move." A still pool reflects the moon.</p><blockquote>Jade in the stone makes the hill shine.</blockquote><p>What is full within shows without.<sup class="fn">3</sup> Zhou Dunyi and Yan Hui are the models.<sup class="fn">4</sup></p><p class="note">Lecture pp. 71–74</p>`),
+()=>T(`<h3>靜而後能安</h3><blockquote>安者，義精仁熟，從容中道，不思而得，不勉而中，內外如一，動靜不二。</blockquote><p>講師比喻：腳踏車騎到純熟，人車合一；心與道合一，就能從心所欲不踰矩，「取之左右逢其原」<sup class="fn">5</sup>。</p><p>「安定辭」：居重要位置的人，說話要讓人安心，重人不說重語<sup class="fn">6</sup>。</p><blockquote>聲律身度，鑒空衡平。</blockquote><p>心像一把秤，先歸零才量得準；以良心為尺，不帶成見。</p><p class="note">講述頁 74–80</p>`,
+ `<h3>Stillness, then ease</h3><blockquote>Ease: righteousness refined, humaneness ripe; hitting the mean without strain.</blockquote><p>Like riding a bicycle until rider and bike are one.<sup class="fn">5</sup> Speak so others feel at ease.<sup class="fn">6</sup> Like a scale, the mind must return to zero before it weighs truly.</p><p class="note">Lecture pp. 74–80</p>`),
+()=>T(`<h3>安而後能慮，慮而後能得</h3><p>止、定、靜、安是由動入靜，立大學之體；慮是由靜入動，達大學之用。</p><blockquote>慮者，乃經綸應酬，導窾批卻，若庖丁之解牛。辯是與非，如伯樂之相馬。</blockquote><p>庖丁順著牛的天然結構下刀，遊刃有餘<sup class="fn">7</sup>；伯樂不被毛色體型所誤。藏器待時，窮則獨善，達則兼善。</p><blockquote>安而不慮，則端末不現而無用；慮而不安，則躁妄無准而多失。</blockquote><p>知止是大學的入手，能得是大學的成就。像荷葉不被雨水淋濕，遇窮通壽夭也不迷失本心。</p><p class="note">講述頁 80–84</p>`,
+ `<h3>Ease, then deliberation; deliberation, then attainment</h3><p>Resting, settling, stilling and ease turn inward and set up the substance; deliberation turns outward and puts it to use.</p><blockquote>Like Cook Ding carving the ox; like Bo Le judging horses.</blockquote><p>Follow the natural joints.<sup class="fn">7</sup> Ease without deliberation is useless; deliberation without ease is rash. Knowing where to rest is the entry; attainment is the completion.</p><p class="note">Lecture pp. 80–84</p>`),
+()=>T(`<h3>物有本末：蜂腰束氣過脈語</h3><p>原佛子從無極理天而來，理天才是故家鄉；氣天、人間、幽冥都是旅店。知道從哪裡來、往哪裡去，就是知本末。</p><p>天有天事，地有地事，人有人事，「合而言之，皆大人分內之事」；凡能負起責任的人，都是大人。</p><p>三物的次序是「德先行中藝後」：先六德、再六行、後六藝<sup class="fn">8</sup>。</p><blockquote>此一節乃三綱領之後尾，八條目之起頭，蜂腰束氣過脈語也。</blockquote><p>兩山之間收束的過峽處，形如蜂腰；這一節正是由三綱領轉入八條目的關鍵。</p><p class="note">講述頁 84–103</p>`,
+ `<h3>Roots and branches: the bee's waist</h3><p>Our original home is the Heaven of Principle; every other realm is an inn. Knowing where we come from and return to is knowing root and branch.</p><p>Virtue first, conduct next, arts last.<sup class="fn">8</sup></p><blockquote>This passage is the tail of the three principles and the head of the eight steps — the narrow "bee's waist" where the ridge passes through.</blockquote><p class="note">Lecture pp. 84–103</p>`)];
+const QZ=[
+ ['王覺一祖師說「知者，入手也；止者，功夫也；定者」是什麼？',['效驗','終點','方法'],'"Knowing is the entry, resting is the work, settledness is…"',['The result','The end point','The method']],
+ ['「三物」的學習次序「德先行中藝後」，最先學的是？',['六德','六藝','六行'],'"Virtue first, conduct next, arts last": which comes first?',['The six virtues','The six arts','The six conducts']],
+ ['祖師說本節是「蜂腰束氣過脈語」，意思是？',['由三綱領轉入八條目的關鍵','風水看陽宅的方法','養蜂的技術'],'What does "the bee\'s waist" passage mean?',['The link from the three principles to the eight steps','A way to read house feng shui','Beekeeping']]];
+function shuffle(a){return a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(v=>v[1])}
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200)}
+function render(){
+ document.documentElement.lang=zh?'zh-Hant-TW':'en';
+ $('#crumb').textContent=T('明煌書院・書院世界・紙藝小世界','Minghuang Academy · Worlds · Paper world');
+ $('#ttl').textContent=T('《大學》第二課：知止五步與本末','The Great Learning, lesson 2: five steps and roots');
+ $('#lead').textContent=T('點畫面上的五個圓點，一頁看完第二課重點；集滿五枚印章，再做三題小測驗。','Tap the five dots to see the lesson; collect five stamps, then try three questions. English: AI translation.');
+ $('#bLang').textContent=zh?'EN':'中文';$('#bBig').textContent=T('大字','Large text');$('#bInk').textContent=T('夜讀','Night');
+ $('#bTxt').textContent=T('讀全文（朱熹章句）','Read the text');
+ $('#tip').textContent=T('移動滑鼠或手指，紙層會有立體感。','Move the pointer to see the paper layers shift.');
+ $('#passT').textContent=T('學習護照','Learning passport');
+ const st=LS(KEY)||{};
+ $('#hots').innerHTML=HOT.map((h,i)=>`<button class="hot ${st[i]?'seen':''}" data-i="${i}" style="left:${h.x}%;top:${h.y}%" aria-label="${T(h.sz,h.se)}">${T(h.z,h.e)}</button>`).join('');
+ $('#stamps').innerHTML=HOT.map((h,i)=>`<span class="stamp ${st[i]?'on':''}">${T(h.sz,h.se)}</span>`).join('');
+ $('#pcard').innerHTML=cur<0?`<p>${T('從「路」開始，點左邊岔路上的圓點。','Start with the dot on the forked path.')}</p>`:BODY[cur]();
+ document.querySelectorAll('.hot').forEach(b=>b.onclick=()=>open(+b.dataset.i));
+ renderQuiz();
+ $('#yd').innerHTML=`<summary>${T('原典對照','Source notes')}</summary><ol>
+<li>${T('朱熹《大學章句》與《禮記・大學》均作「事有終始」；講師用書作「事有始終」。','Both Zhu Xi and the Book of Rites read 事有終始; the lecture book reads 始終.')}</li>
+<li>${T('「歧路亡羊」典出《列子・說符》楊子之鄰人亡羊事。','"Lost sheep at the forks" comes from the Liezi.')}</li>
+<li>${T('陸機〈文賦〉作「石韞玉而山輝，水懷珠而川媚」；祖師文字句略異。','Lu Ji, Rhapsody on Literature: 石韞玉而山輝，水懷珠而川媚.')}</li>
+<li>${T('《論語・雍也》：「一簞食，一瓢飲，在陋巷，人不堪其憂，回也不改其樂。」','Analects 6: "A bowl of rice, a gourd of water, a mean lane… Hui did not change his joy."')}</li>
+<li>${T('《孟子・離婁下》作「取之左右逢其原」；「從心所欲，不踰矩」見《論語・為政》。','Mencius 4B: 取之左右逢其原; Analects 2: "at seventy I followed my heart without overstepping."')}</li>
+<li>${T('「安定辭」見《禮記・曲禮上》：「毋不敬，儼若思，安定辭。」「文思安」，《尚書・堯典》原文作「欽明文思安安」。','"Steady words" is from the Book of Rites; the Book of Documents reads 欽明文思安安.')}</li>
+<li>${T('《莊子・養生主》：「批大郤，導大窾，因其固然。」','Zhuangzi, Nourishing Life: "strike the big gaps, guide through the hollows, follow what is so."')}</li>
+<li>${T('《周禮・地官司徒》：「以鄉三物教萬民而賓興之：一曰六德，知、仁、聖、義、忠、和；二曰六行，孝、友、睦、姻、任、恤；三曰六藝，禮、樂、射、御、書、數。」祖師文作「卿三物」，六德作「智、仁、聖、義、中、和」。','Rites of Zhou: the three subjects are six virtues, six conducts and six arts.')}</li></ol>`;
+ $('#srcLine').textContent=T('資料來源：鍾權鈞講述、孟穎整編：《王覺一祖師〈大學解〉講述》（靝巨書局，校對稿），頁 69–103；原文依朱熹《大學章句》。','Source: Chung Chuan-chun (lecturer), ed. Meng Ying, Lectures on Patriarch Wang Jueyi\'s Commentary on the Great Learning (proof copy), pp. 69–103. English: AI translation.');
+}
+let cur=-1;
+function open(i){cur=i;$('#pcard').innerHTML=BODY[i]();const st=LS(KEY)||{};st[i]=1;SS(KEY,st);
+ document.querySelectorAll('.hot')[i].classList.add('seen');document.querySelectorAll('.stamp')[i].classList.add('on');
+ if(Object.keys(st).length===5&&!st.done){st.done=1;SS(KEY,st);toast(T('五枚印章集滿了！試試下面的小測驗。','All five stamps! Try the quiz below.'));renderQuiz()}}
+let qi=0,score=0;
+function renderQuiz(){const st=LS(KEY)||{};const w=$('#quizWrap');
+ if(Object.keys(st).filter(k=>k!=='done').length<5){w.innerHTML=`<p class="note">${T('集滿五枚印章後，開放小測驗。','The quiz opens after five stamps.')}</p>`;return}
+ if(qi>=QZ.length){w.innerHTML=`<p><b>${T(`答對 ${score} / ${QZ.length} 題。`,`${score} of ${QZ.length} correct.`)}</b> ${T('想再挑戰，請到學伴說「考我」。','Ask the study companion for more.')}</p><button id="again">${T('再做一次','Again')}</button>`;$('#again').onclick=()=>{qi=0;score=0;renderQuiz()};return}
+ const q=QZ[qi];const opts=shuffle([0,1,2]);
+ w.innerHTML=`<div class="quiz"><b>${T('小測驗','Quiz')} ${qi+1}/${QZ.length}：${T(q[0],q[2])}</b>${opts.map(k=>`<button data-k="${k}">${T(q[1][k],q[3][k])}</button>`).join('')}</div>`;
+ w.querySelectorAll('button').forEach(b=>b.onclick=()=>{const ok=b.dataset.k==='0';if(ok)score++;
+  w.querySelectorAll('button').forEach(x=>{x.disabled=true;x.classList.add(x.dataset.k==='0'?'ok':'no')});
+  const n=document.createElement('button');n.className='pri';n.textContent=T(ok?'答對了！下一題':'再想想，答案已標出。下一題',ok?'Correct! Next':'The answer is marked. Next');n.onclick=()=>{qi++;renderQuiz()};w.appendChild(n)})}
+const p=$('#paper');requestAnimationFrame(()=>setTimeout(()=>p.classList.add('open'),80));
+const lys=[...p.querySelectorAll('.ly')];const mv=(x,y)=>lys.forEach(l=>{const d=+l.dataset.d;l.style.transform=`translate(${x*d}px,${y*d}px)`});
+p.onpointermove=e=>{const b=p.getBoundingClientRect();mv((e.clientX-b.left)/b.width-.5,(e.clientY-b.top)/b.height-.5)};p.onpointerleave=()=>mv(0,0);
+$('#bLang').onclick=()=>{zh=!zh;render()};
+$('#bBig').onclick=()=>{const on=document.body.classList.toggle('big');$('#bBig').setAttribute('aria-pressed',on)};
+$('#bInk').onclick=()=>{const r=document.documentElement,on=r.dataset.skin!=='ink';if(on)r.dataset.skin='ink';else delete r.dataset.skin;$('#bInk').setAttribute('aria-pressed',on)};
+render();
+</script>
+</body>
+</html>
